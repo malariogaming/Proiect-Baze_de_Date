@@ -15,13 +15,14 @@ namespace Muzeu.ConsoleTest
         {
             Console.OutputEncoding = Encoding.UTF8;   // ca să apară corect ă, ș, ț
 
-            // Comentați un apel dacă vreți să rulați doar testele pentru un singur serviciu.
+            // Comenteaza un apel daca vrei sa rulezi doar testele pentru un singur serviciu.
             //TesteazaExpozitii();
             //TesteazaArtefacte();
             //TesteazaProgram();
             //TesteazaAngajati();
             //TesteazaTururi();
-            TesteazaVanzari();
+            //TesteazaVanzari();
+            //TesteazaRapoarte();
 
             Console.WriteLine("\nGata. Apasă o tastă...");
             Console.ReadKey();
@@ -984,6 +985,69 @@ namespace Muzeu.ConsoleTest
                 Afiseaza(v);
 
             if (vizite.Count == 0)
+                Console.WriteLine("  (niciun rezultat)");
+        }
+
+        // =====================================================================
+        // TESTE RaportService (doar citire, nu modifică nimic în bază)
+        // =====================================================================
+        static void TesteazaRapoarte()
+        {
+            var service = new RaportService();
+            var de = new DateTime(2026, 10, 1);
+            var pana = new DateTime(2026, 11, 30);
+
+            Titlu("RP1. Tablou de bord");
+            var t = service.GetTablouDeBord();
+            Console.WriteLine($"  Azi: {(t.DeschisAcum ? "DESCHIS acum" : "închis acum")}, program {t.ProgramAzi}");
+            Console.WriteLine($"  Vizitatori azi: {t.VizitatoriAzi} | venit azi: {t.VenitAzi} lei | venit luna curentă: {t.VenitLunaCurenta} lei");
+            Console.WriteLine($"  Expoziții active: {t.ExpozitiiActive} | artefacte: {t.ArtefacteTotal} " +
+                              $"(în depozit: {t.ArtefacteInDepozit}, în restaurare: {t.ArtefacteInRestaurare})");
+            Console.WriteLine($"  Rezervări viitoare: {t.RezervariViitoare} | tururi în următoarele 7 zile: {t.TururiUrmatoarele7Zile}");
+            Console.WriteLine($"  Feedback: {t.NrFeedback} note, media {(t.NotaMedie.HasValue ? t.NotaMedie.Value.ToString("0.00") : "-")}");
+
+            Titlu("RP2. Venituri 01.10.2026 - 30.11.2026 (procedura sp_VenituriPerioada), doar zilele cu vânzări");
+            var venituri = service.GetVenituri(de, pana);
+            foreach (var z in venituri.Zile.Where(r => r.Venit > 0 || r.NrBilete > 0))
+                Console.WriteLine($"  {z.NumeZi,-9} {z.Zi:dd.MM.yyyy} | {z.NrBilete} bilete | {z.Venit} lei");
+            Console.WriteLine($"  TOTAL: {venituri.NrBilete} bilete, {venituri.Total} lei | {venituri.Zile.Count} zile în raport | " +
+                              $"medie {venituri.MedieZilnica} lei/zi | ziua maximă: {venituri.ZiMaxima?.Zi:dd.MM.yyyy}");
+            Console.WriteLine("  Perioadă inversată (trebuie respinsă):");
+            AsteaptaEroare(() => service.GetVenituri(pana, de));
+
+            Titlu("RP3. Venituri pe tip de bilet (același total ca la RP2)");
+            Afiseaza(service.GetVenituriPeTipBilet(de, pana), "bilete");
+
+            Titlu("RP4. Statistici pe expoziții (view-ul vw_StatisticiExpozitii)");
+            foreach (var e in service.GetStatisticiExpozitii())
+                Console.WriteLine($"  {e.Titlu,-30} | {e.Tip,-10} | {e.Sala,-18} | {e.NrArtefacte} artefacte | " +
+                                  $"{e.NrBileteVandute} bilete | {e.NotaAfisata}");
+
+            Titlu("RP5. Artefacte pe categorii (Valoare = valoarea estimată)");
+            Afiseaza(service.GetArtefactePeCategorii(), "artefacte");
+
+            Titlu("RP6. Artefacte pe stări de conservare");
+            Afiseaza(service.GetArtefactePeStari(), "artefacte");
+
+            Titlu("RP7. Vizitatori pe zilele săptămânii (oct-nov 2026)");
+            Afiseaza(service.GetVizitatoriPeZileSaptamana(de, pana), "vizitatori");
+
+            Titlu("RP8. Vizitatori pe ore (oct-nov 2026)");
+            Afiseaza(service.GetVizitatoriPeOre(de, pana), "vizitatori");
+
+            Titlu("RP9. Distribuția notelor din feedback");
+            Afiseaza(service.GetDistributieNote(), "note");
+        }
+
+        /// <summary>Afișează o statistică cu un mic grafic de bare din caractere.</summary>
+        static void Afiseaza(List<StatisticaDto> statistica, string unitate)
+        {
+            foreach (var s in statistica)
+                Console.WriteLine(
+                    $"  {s.Eticheta,-18} {s.Numar,4} {unitate,-10} | {s.Valoare,14:N2} | {s.Procent,5:0.0}% " +
+                    new string('█', (int)Math.Round(s.Procent / 5)));
+
+            if (statistica.Count == 0)
                 Console.WriteLine("  (niciun rezultat)");
         }
 

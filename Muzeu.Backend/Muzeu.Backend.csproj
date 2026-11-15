@@ -56,7 +56,11 @@
     <Compile Include="DTOs\MutareDto.cs" />
     <Compile Include="DTOs\ParticipantTurDto.cs" />
     <Compile Include="DTOs\ProgramZiDto.cs" />
+    <Compile Include="DTOs\RaportVenituriDto.cs" />
     <Compile Include="DTOs\RestaurareDto.cs" />
+    <Compile Include="DTOs\StatisticaDto.cs" />
+    <Compile Include="DTOs\StatisticaExpozitieDto.cs" />
+    <Compile Include="DTOs\TablouDeBordDto.cs" />
     <Compile Include="DTOs\TipBiletDto.cs" />
     <Compile Include="DTOs\TurDto.cs" />
     <Compile Include="DTOs\UtilizatorAutentificatDto.cs" />
@@ -79,6 +83,7 @@
     <Compile Include="Services\ArtefactService.cs" />
     <Compile Include="Services\ExpozitieService.cs" />
     <Compile Include="Services\ProgramService.cs" />
+    <Compile Include="Services\RaportService.cs" />
     <Compile Include="Services\TurService.cs" />
     <Compile Include="Services\VanzareService.cs" />
     <Compile Include="Sesiune.cs" />
