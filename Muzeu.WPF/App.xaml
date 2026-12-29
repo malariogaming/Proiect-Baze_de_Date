@@ -1,0 +1,201 @@
+﻿<Application x:Class="Muzeu.WPF.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Muzeu.WPF.ViewModels"
+             xmlns:views="clr-namespace:Muzeu.WPF.Views"
+             StartupUri="LoginWindow.xaml">
+    <Application.Resources>
+
+        <!-- Culori: patina bronzului, ocrul ceramicii, piatră -->
+        <SolidColorBrush x:Key="Patina" Color="#1E4640" />
+        <SolidColorBrush x:Key="PatinaDeschis" Color="#2C5F57" />
+        <SolidColorBrush x:Key="PatinaInchis" Color="#16352F" />
+        <SolidColorBrush x:Key="Ocru" Color="#D9A441" />
+        <SolidColorBrush x:Key="Piatra" Color="#E9ECEA" />
+        <SolidColorBrush x:Key="Cerneala" Color="#1B2523" />
+        <SolidColorBrush x:Key="CernealaStearsa" Color="#55635F" />
+        <SolidColorBrush x:Key="Linie" Color="#C3CCC9" />
+
+        <FontFamily x:Key="FontTitlu">Sitka Heading, Georgia</FontFamily>
+
+        <BooleanToVisibilityConverter x:Key="VizibilDaca" />
+
+        <!-- Ce View se afișează pentru fiecare ViewModel -->
+        <DataTemplate DataType="{x:Type vm:TablouDeBordViewModel}">
+            <views:TablouDeBordView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ExpozitiiViewModel}">
+            <views:ExpozitiiView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ExpozitieEditViewModel}">
+            <views:ExpozitieEditView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ExpozitieIncheieViewModel}">
+            <views:ExpozitieIncheieView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:InLucruViewModel}">
+            <views:InLucruView />
+        </DataTemplate>
+
+        <!-- Texte -->
+        <Style x:Key="TitluPagina" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource FontTitlu}" />
+            <Setter Property="FontSize" Value="30" />
+            <Setter Property="Foreground" Value="{StaticResource Cerneala}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="TextSecundar" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource CernealaStearsa}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="Foreground" Value="{StaticResource Cerneala}" />
+            <Setter Property="Padding" Value="0,0,0,4" />
+        </Style>
+
+        <!-- Câmpuri -->
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="6,0" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="BorderBrush" Value="{StaticResource CernealaStearsa}" />
+        </Style>
+        <Style TargetType="PasswordBox">
+            <Setter Property="Padding" Value="6,0" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="BorderBrush" Value="{StaticResource CernealaStearsa}" />
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Padding" Value="8,0" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style TargetType="DatePicker">
+            <Setter Property="Height" Value="34" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="BorderBrush" Value="{StaticResource CernealaStearsa}" />
+        </Style>
+
+        <!-- Tabele -->
+        <Style TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False" />
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="SelectionMode" Value="Single" />
+            <Setter Property="HeadersVisibility" Value="Column" />
+            <Setter Property="CanUserResizeRows" Value="False" />
+            <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource Linie}" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="{StaticResource Linie}" />
+            <Setter Property="RowHeight" Value="38" />
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="{StaticResource CernealaStearsa}" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="BorderBrush" Value="{StaticResource CernealaStearsa}" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Background="{TemplateBinding Background}" Padding="10,0">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource PatinaDeschis}" />
+                    <Setter Property="Foreground" Value="White" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Butoane -->
+        <Style x:Key="ButonPrincipal" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource Patina}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="{StaticResource Patina}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="20,8" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Fundal"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}"
+                                CornerRadius="2">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Fundal" Property="Background" Value="{StaticResource PatinaDeschis}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Fundal" Property="Background" Value="{StaticResource PatinaInchis}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Fundal" Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ButonSecundar" TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource Patina}" />
+            <Setter Property="Padding" Value="16,7" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Fundal" Background="White" BorderBrush="{StaticResource Patina}"
+                                BorderThickness="1" Padding="{TemplateBinding Padding}" CornerRadius="2">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Fundal" Property="Background" Value="{StaticResource Piatra}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Fundal" Property="Background" Value="{StaticResource Linie}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Fundal" Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ButonText" TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource Patina}" />
+            <Setter Property="Padding" Value="0,4" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                            <TextBlock x:Name="Text" Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" TextDecorations="Underline" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Text" Property="TextDecorations" Value="{x:Null}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Application.Resources>
+</Application>

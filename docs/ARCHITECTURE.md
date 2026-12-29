@@ -87,17 +87,18 @@ WPF App (.NET Framework 4.8), fără biblioteci externe.
 Muzeu.WPF/
   App.xaml              stiluri comune, legătura ViewModel -> View (DataTemplate)
   App.config            connection string "MuzeuDB"
-  Infrastructura/       ViewModelBase, RelayCommand, Ui (mesaje, erori, confirmări)
+  Infrastructura/       ViewModelBase, FormularViewModel, RelayCommand, Ui, Numere
   ViewModels/           câte unul pentru fiecare ecran
-  Views/                UserControl pentru pagini, Window pentru formulare
+  Views/                UserControl pentru pagini și formulare
   LoginWindow.xaml      login, înregistrare vizitator, creare prim administrator
   MainWindow.xaml       meniu lateral + pagina curentă
+  FormularWindow.xaml   fereastra comună pentru toate formularele
 ```
 
 - **Navigare:** `MainViewModel` are proprietatea `PaginaCurenta`, afișată într-un `ContentControl`. Meniul se construiește din `Sesiune.UtilizatorCurent.Rol`.
 - **Erori:** toate apelurile către servicii trec prin `Ui.Incearca`, care afișează mesajul din `MuzeuException`.
 - **Liste:** se leagă la DTO-uri și se reîncarcă după fiecare modificare. Când sunt goale, arată un text explicativ.
-- **Parola:** `PasswordBox` nu permite binding, deci se trimite ca parametru al comenzii.
+- **Parola:** `PasswordBox` nu permite binding, deci fereastra copiază parola în ViewModel la evenimentul `PasswordChanged`.
 
 ## 6. Ecrane
 
@@ -106,7 +107,7 @@ Muzeu.WPF/
 | `LoginWindow` | `LoginViewModel` | `ExistaUtilizatori`, `CreeazaPrimulAdmin`, `Login`, `InregistreazaVizitator` |
 | `MainWindow` | `MainViewModel` | `Delogare` |
 | `TablouDeBordView` | `TablouDeBordViewModel` | `GetTablouDeBord` |
-| `ExpozitiiView` + formular | `ExpozitiiViewModel`, `ExpozitieEditViewModel` | `GetAll`, `Cauta`, `GetById`, `GetSali`, `GetCuratori`, `Adauga`, `Modifica`, `Incheie`, `Sterge` |
+| `ExpozitiiView` + formular | `ExpozitiiViewModel`, `ExpozitieEditViewModel`, `ExpozitieIncheieViewModel` | `GetAll`, `Cauta`, `GetById`, `GetSali`, `GetCuratori`, `Adauga`, `Modifica`, `Incheie`, `Sterge` |
 | `ArtefacteView` + formular | `ArtefacteViewModel`, `ArtefactEditViewModel` | `Cauta`, `GetById`, `GenereazaCodInventar`, `GetCategorii`, `Adauga`, `Modifica`, `MutaInExpozitie`, `MutaInDepozit`, `GetIstoricLocatii`, `IncepeRestaurare`, `FinalizeazaRestaurare` |
 | `TururiView` + formular | `TururiViewModel`, `TurEditViewModel` | `GetTururiViitoare`, `GetExpozitiiDeschise`, `GetGhiziDisponibili`, `Adauga`, `Modifica`, `AnuleazaTur` |
 | `TururileMeleView` | `TururileMeleViewModel` | `GetTururi` cu `idGhid` din sesiune, `GetParticipanti` |

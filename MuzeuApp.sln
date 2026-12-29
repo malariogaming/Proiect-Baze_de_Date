@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Muzeu.Backend", "Muzeu.Back
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Muzeu.ConsoleTest", "Muzeu.ConsoleTest\Muzeu.ConsoleTest.csproj", "{5341D6B5-526B-4420-AA7D-A9715B579C4F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Muzeu.WPF", "Muzeu.WPF\Muzeu.WPF.csproj", "{3C6E2B0A-7D41-4C52-9E1B-5A8F0D2C7B64}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{5341D6B5-526B-4420-AA7D-A9715B579C4F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5341D6B5-526B-4420-AA7D-A9715B579C4F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5341D6B5-526B-4420-AA7D-A9715B579C4F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3C6E2B0A-7D41-4C52-9E1B-5A8F0D2C7B64}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C6E2B0A-7D41-4C52-9E1B-5A8F0D2C7B64}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C6E2B0A-7D41-4C52-9E1B-5A8F0D2C7B64}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C6E2B0A-7D41-4C52-9E1B-5A8F0D2C7B64}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

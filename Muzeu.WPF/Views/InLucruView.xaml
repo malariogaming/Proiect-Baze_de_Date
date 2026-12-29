@@ -1,0 +1,8 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.InLucruView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Margin="40,32">
+        <TextBlock Text="{Binding Titlu}" Style="{StaticResource TitluPagina}" />
+        <TextBlock Text="Ecranul acesta urmează să fie adăugat." Style="{StaticResource TextSecundar}" Margin="0,6,0,0" />
+    </StackPanel>
+</UserControl>

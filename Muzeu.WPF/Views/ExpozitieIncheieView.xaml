@@ -1,0 +1,9 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.ExpozitieIncheieView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="{Binding Explicatie}" TextWrapping="Wrap" Margin="0,0,0,16" />
+        <Label Content="Ultima zi a expoziției" Target="{Binding ElementName=dpSfarsit}" />
+        <DatePicker x:Name="dpSfarsit" SelectedDate="{Binding DataSfarsit}" Width="220" HorizontalAlignment="Left" />
+    </StackPanel>
+</UserControl>

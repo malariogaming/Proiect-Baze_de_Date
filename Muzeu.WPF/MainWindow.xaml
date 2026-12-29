@@ -1,0 +1,58 @@
+﻿<Window x:Class="Muzeu.WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Muzeu" Width="1180" Height="740" MinWidth="960" MinHeight="600"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource Piatra}"
+        Foreground="{StaticResource Cerneala}" FontSize="14">
+    <Window.Resources>
+        <Style x:Key="RandMeniu" TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Fundal" Background="Transparent" BorderBrush="Transparent"
+                                BorderThickness="4,0,0,0" Padding="20,10">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Fundal" Property="Background" Value="{StaticResource PatinaDeschis}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Fundal" Property="Background" Value="{StaticResource PatinaInchis}" />
+                                <Setter TargetName="Fundal" Property="BorderBrush" Value="{StaticResource Ocru}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Background="{StaticResource Patina}">
+            <TextBlock DockPanel.Dock="Top" Text="Muzeu" FontFamily="{StaticResource FontTitlu}" FontSize="30"
+                       Foreground="White" Margin="24,24,24,20" />
+
+            <StackPanel DockPanel.Dock="Bottom" Margin="24,16,24,20">
+                <TextBlock Text="{Binding NumeUtilizator}" Foreground="White" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{Binding Rol}" Foreground="White" Margin="0,2,0,8" />
+                <Button Content="Ieși din cont" Command="{Binding DelogareCommand}"
+                        Style="{StaticResource ButonText}" Foreground="White" />
+            </StackPanel>
+
+            <ListBox ItemsSource="{Binding Meniu}" SelectedItem="{Binding ElementSelectat}" DisplayMemberPath="Titlu"
+                     ItemContainerStyle="{StaticResource RandMeniu}" Background="Transparent"
+                     BorderThickness="0" Padding="0" />
+        </DockPanel>
+
+        <!-- View-ul potrivit e ales automat, prin DataTemplate-urile din App.xaml -->
+        <ContentControl Grid.Column="1" Content="{Binding PaginaCurenta}" Focusable="False" />
+    </Grid>
+</Window>

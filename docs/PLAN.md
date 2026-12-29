@@ -103,5 +103,8 @@ Total: 15 ore, plus 3 rezervă. Zilele nu trebuie să fie consecutive.
 ## 6. Stare
 | Task | Stare |
 |---|---|
-| Rolul Vizitator în backend | cod scris, de testat la T01 |
-| T01-T14 | de făcut |
+| Rolul Vizitator în backend | gata |
+| T01 | gata |
+| T02-T03 | gata |
+| T04-T05 | în lucru: cod scris, de testat |
+| T06-T14 | de făcut |

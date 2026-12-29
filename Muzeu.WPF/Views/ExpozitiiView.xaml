@@ -1,0 +1,41 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.ExpozitiiView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="40,32">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,20">
+            <Button DockPanel.Dock="Right" Content="Adaugă expoziție" Command="{Binding AdaugaCommand}"
+                    Style="{StaticResource ButonPrincipal}" />
+            <TextBlock Text="Expoziții" Style="{StaticResource TitluPagina}" />
+        </DockPanel>
+
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12" LastChildFill="False">
+            <Label Content="Caută" Target="{Binding ElementName=txtCautare}" Padding="0,0,10,0" VerticalAlignment="Center" />
+            <TextBox x:Name="txtCautare" Width="260" Text="{Binding Cautare, UpdateSourceTrigger=PropertyChanged, Delay=300}" />
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="Modifică" Command="{Binding ModificaCommand}" Style="{StaticResource ButonSecundar}" />
+                <Button Content="Încheie" Command="{Binding IncheieCommand}" Style="{StaticResource ButonSecundar}" Margin="8,0,0,0" />
+                <Button Content="Șterge" Command="{Binding StergeCommand}" Style="{StaticResource ButonSecundar}" Margin="8,0,0,0" />
+            </StackPanel>
+        </DockPanel>
+
+        <Grid>
+            <DataGrid ItemsSource="{Binding Expozitii}" SelectedItem="{Binding Selectata}">
+                <DataGrid.InputBindings>
+                    <MouseBinding Gesture="LeftDoubleClick" Command="{Binding ModificaCommand}" />
+                </DataGrid.InputBindings>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Titlu" Binding="{Binding Titlu}" Width="*" MinWidth="180" />
+                    <DataGridTextColumn Header="Tip" Binding="{Binding Tip}" />
+                    <DataGridTextColumn Header="Perioada" Binding="{Binding Perioada}" />
+                    <DataGridTextColumn Header="Stare" Binding="{Binding Status}" />
+                    <DataGridTextColumn Header="Sala" Binding="{Binding Sala}" />
+                    <DataGridTextColumn Header="Curator" Binding="{Binding Curator}" />
+                    <DataGridTextColumn Header="Artefacte" Binding="{Binding NrArtefacte}" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock Text="Nu există expoziții care să se potrivească." Style="{StaticResource TextSecundar}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Visibility="{Binding ListaGoala, Converter={StaticResource VizibilDaca}}" />
+        </Grid>
+    </DockPanel>
+</UserControl>

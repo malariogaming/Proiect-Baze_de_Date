@@ -1,0 +1,57 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.ExpozitieEditView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <Label Content="Titlu" Target="{Binding ElementName=txtTitlu}" />
+        <TextBox x:Name="txtTitlu" Text="{Binding Expozitie.Titlu, UpdateSourceTrigger=PropertyChanged}" MaxLength="100" />
+
+        <Label Content="Descriere (opțional)" Target="{Binding ElementName=txtDescriere}" Margin="0,12,0,0" />
+        <TextBox x:Name="txtDescriere" Text="{Binding Expozitie.Descriere, UpdateSourceTrigger=PropertyChanged}"
+                 Height="76" Padding="6" VerticalContentAlignment="Top" TextWrapping="Wrap" AcceptsReturn="True"
+                 VerticalScrollBarVisibility="Auto" />
+
+        <Grid Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel>
+                <Label Content="Tip" Target="{Binding ElementName=cmbTip}" />
+                <ComboBox x:Name="cmbTip" ItemsSource="{Binding Tipuri}" SelectedItem="{Binding Expozitie.Tip}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <Label Content="Sala" Target="{Binding ElementName=cmbSala}" />
+                <ComboBox x:Name="cmbSala" ItemsSource="{Binding Sali}" SelectedValue="{Binding Expozitie.IdSala}"
+                          DisplayMemberPath="Denumire" SelectedValuePath="Id" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Margin="0,12,0,0">
+                <Label Content="Începe pe" Target="{Binding ElementName=dpInceput}" />
+                <DatePicker x:Name="dpInceput" SelectedDate="{Binding Expozitie.DataInceput}" />
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,12,0,0">
+                <Label Content="Se termină pe" Target="{Binding ElementName=dpSfarsit}" />
+                <DatePicker x:Name="dpSfarsit" SelectedDate="{Binding Expozitie.DataSfarsit}" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Margin="0,12,0,0">
+                <Label Content="Curator" Target="{Binding ElementName=cmbCurator}" />
+                <ComboBox x:Name="cmbCurator" ItemsSource="{Binding Curatori}" SelectedValue="{Binding IdCurator}"
+                          DisplayMemberPath="Denumire" SelectedValuePath="Id" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,12,0,0">
+                <Label Content="Supliment la bilet (lei)" Target="{Binding ElementName=txtPret}" />
+                <TextBox x:Name="txtPret" Text="{Binding Pret, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+        </Grid>
+        <TextBlock Text="La o expoziție permanentă, data de sfârșit poate rămâne goală."
+                   Style="{StaticResource TextSecundar}" FontSize="12" Margin="0,10,0,0" />
+    </StackPanel>
+</UserControl>
