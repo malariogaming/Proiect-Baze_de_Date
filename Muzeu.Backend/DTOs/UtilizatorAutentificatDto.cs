@@ -13,6 +13,8 @@ namespace Muzeu.Backend.DTOs
         public string Rol { get; set; }
         public int? IdAngajat { get; set; }
         public string NumeAngajat { get; set; }
-        public string NumeAfisat => NumeAngajat ?? NumeUtilizator;
+        public int? IdVizitator { get; set; }
+        public string NumeVizitator { get; set; }
+        public string NumeAfisat => NumeAngajat ?? NumeVizitator ?? NumeUtilizator;
     }
 }

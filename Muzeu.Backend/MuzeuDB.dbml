@@ -195,7 +195,9 @@
       <Column Name="IdAngajat" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="Activ" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="UltimaAutentificare" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IdVizitator" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Association Name="Angajati_Utilizatori" Member="Angajati" ThisKey="IdAngajat" OtherKey="IdAngajat" Type="Angajati" IsForeignKey="true" />
+      <Association Name="Vizitatori_Utilizatori" Member="Vizitatori" ThisKey="IdVizitator" OtherKey="IdVizitator" Type="Vizitatori" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.Vizitatori" Member="Vizitatori">
@@ -207,6 +209,7 @@
       <Column Name="Telefon" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="DataInregistrare" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
       <Association Name="Vizitatori_Vizite" Member="Vizite" ThisKey="IdVizitator" OtherKey="IdVizitator" Type="Vizite" />
+      <Association Name="Vizitatori_Utilizatori" Member="Utilizatori" ThisKey="IdVizitator" OtherKey="IdVizitator" Type="Utilizatori" />
     </Type>
   </Table>
   <Table Name="dbo.vw_ArtefacteDetaliat" Member="vw_ArtefacteDetaliat">

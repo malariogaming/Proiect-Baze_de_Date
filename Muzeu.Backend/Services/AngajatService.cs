@@ -254,17 +254,21 @@ namespace Muzeu.Backend.Services
                         UltimaAutentificare = u.UltimaAutentificare,
                         IdAngajat = u.IdAngajat,
                         NumeAngajat = db.Angajati.Where(a => a.IdAngajat == u.IdAngajat)
-                                                 .Select(a => a.Nume + " " + a.Prenume).FirstOrDefault()
+                                                 .Select(a => a.Nume + " " + a.Prenume).FirstOrDefault(),
+                        IdVizitator = u.IdVizitator,
+                        NumeVizitator = db.Vizitatori.Where(z => z.IdVizitator == u.IdVizitator)
+                                                     .Select(z => z.Nume + " " + z.Prenume).FirstOrDefault()
                     })
                     .ToList();
             }
         }
 
+        /// <summary>Există conturi de personal? (Conturile de vizitator nu se numără: fără Admin, aplicația nu poate fi folosită.)</summary>
         public bool ExistaUtilizatori()
         {
             using (var db = DbFactory.Create())
             {
-                return db.Utilizatori.Any();
+                return db.Utilizatori.Any(u => u.Rol != RoluriUtilizator.Vizitator);
             }
         }
 
@@ -325,6 +329,56 @@ namespace Muzeu.Backend.Services
                 return cont.IdUtilizator;
             }
         }
+
+        /// <summary>
+        /// Înregistrarea unui vizitator: creează vizitatorul și contul lui, împreună.
+        /// Întoarce Id-ul vizitatorului. Nu face și login.
+        /// </summary>
+        public int InregistreazaVizitator(string numeUtilizator, string parola, Vizitatori vizitator)
+        {
+            if (vizitator == null) throw new ArgumentNullException(nameof(vizitator));
+
+            string nume = NormalizeazaNumeUtilizator(numeUtilizator);
+            VanzareService.NormalizeazaVizitator(vizitator);
+            vizitator.DataInregistrare = DateTime.Now;
+
+            using (var db = DbFactory.Create())
+            {
+                var erori = new List<string>();
+
+                ValideazaNumeUtilizator(db, nume, erori);
+                ValideazaParola(parola, erori);
+
+                try
+                {
+                    VanzareService.ValideazaVizitator(db, vizitator);
+                }
+                catch (MuzeuException ex)
+                {
+                    erori.AddRange(ex.Erori);   // afișăm toate problemele o dată
+                }
+
+                if (erori.Count > 0)
+                    throw new MuzeuException(erori);
+
+                var cont = new Utilizatori
+                {
+                    NumeUtilizator = nume,
+                    ParolaHash = CalculeazaHash(parola),
+                    Rol = RoluriUtilizator.Vizitator,
+                    IdAngajat = null,
+                    Vizitatori = vizitator,   // LINQ to SQL completează IdVizitator după insert
+                    Activ = true,
+                    UltimaAutentificare = null
+                };
+
+                db.Utilizatori.InsertOnSubmit(cont);   // inserează și vizitatorul
+                db.SubmitChanges();                    // o singură tranzacție: ori ambele, ori niciunul
+
+                return vizitator.IdVizitator;
+            }
+        }
+
         public UtilizatorAutentificatDto Login(string numeUtilizator, string parola)
         {
             string nume = NormalizeazaNumeUtilizator(numeUtilizator);
@@ -349,6 +403,13 @@ namespace Muzeu.Backend.Services
                 if (!cont.Activ || (angajat != null && !angajat.Activ))
                     throw new MuzeuException("Contul este dezactivat. Contactați un administrator.");
 
+                Vizitatori vizitator = null;
+                if (cont.IdVizitator.HasValue)
+                {
+                    int idVizitator = cont.IdVizitator.Value;
+                    vizitator = db.Vizitatori.SingleOrDefault(z => z.IdVizitator == idVizitator);
+                }
+
                 cont.UltimaAutentificare = DateTime.Now;
                 db.SubmitChanges();
 
@@ -358,7 +419,9 @@ namespace Muzeu.Backend.Services
                     NumeUtilizator = cont.NumeUtilizator,
                     Rol = cont.Rol,
                     IdAngajat = cont.IdAngajat,
-                    NumeAngajat = angajat == null ? null : $"{angajat.Nume} {angajat.Prenume}"
+                    NumeAngajat = angajat == null ? null : $"{angajat.Nume} {angajat.Prenume}",
+                    IdVizitator = cont.IdVizitator,
+                    NumeVizitator = vizitator == null ? null : $"{vizitator.Nume} {vizitator.Prenume}"
                 };
 
                 Sesiune.UtilizatorCurent = utilizator;
@@ -415,6 +478,9 @@ namespace Muzeu.Backend.Services
             using (var db = DbFactory.Create())
             {
                 var cont = GasesteCont(db, idUtilizator);
+
+                if (cont.Rol == RoluriUtilizator.Vizitator)
+                    throw new MuzeuException("Rolul unui cont de vizitator nu poate fi schimbat.");
 
                 if (cont.Rol == RoluriUtilizator.Admin && rolNou != RoluriUtilizator.Admin &&
                     cont.Activ && EsteUltimulAdminActiv(db, idUtilizator))

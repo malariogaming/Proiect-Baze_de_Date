@@ -33,7 +33,10 @@ namespace Muzeu.Backend
         public const string Curator = "Curator";
         public const string Casier = "Casier";
         public const string Ghid = "Ghid";
+        public const string Vizitator = "Vizitator";
 
+        // Rolurile pe care le poate alege un Admin. Vizitator nu e aici intenționat:
+        // conturile de vizitator se creează doar prin AngajatService.InregistreazaVizitator.
         public static readonly string[] Toate = { Admin, Curator, Casier, Ghid };
     }
 

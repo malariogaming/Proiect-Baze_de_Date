@@ -114,6 +114,9 @@ namespace Muzeu.Backend.Services
                 if (db.Vizite.Any(v => v.IdVizitator == idVizitator))
                     throw new MuzeuException("Vizitatorul are vizite înregistrate și nu poate fi șters.");
 
+                if (db.Utilizatori.Any(u => u.IdVizitator == idVizitator))
+                    throw new MuzeuException("Vizitatorul are un cont în aplicație și nu poate fi șters. Dezactivați contul.");
+
                 db.Vizitatori.DeleteOnSubmit(vizitator);
                 db.SubmitChanges();
             }
@@ -660,7 +663,7 @@ namespace Muzeu.Backend.Services
             return vizita;
         }
 
-        private static void NormalizeazaVizitator(Vizitatori z)
+        internal static void NormalizeazaVizitator(Vizitatori z)
         {
             z.Nume = z.Nume?.Trim();
             z.Prenume = z.Prenume?.Trim();
@@ -668,7 +671,7 @@ namespace Muzeu.Backend.Services
             z.Telefon = string.IsNullOrWhiteSpace(z.Telefon) ? null : z.Telefon.Trim();
         }
 
-        private static void ValideazaVizitator(MuzeuDBDataContext db, Vizitatori z)
+        internal static void ValideazaVizitator(MuzeuDBDataContext db, Vizitatori z)
         {
             var erori = new List<string>();
 

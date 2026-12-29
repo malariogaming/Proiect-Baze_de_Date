@@ -4339,7 +4339,11 @@ namespace Muzeu.Backend
 		
 		private System.Nullable<System.DateTime> _UltimaAutentificare;
 		
+		private System.Nullable<int> _IdVizitator;
+		
 		private EntityRef<Angajati> _Angajati;
+		
+		private EntityRef<Vizitatori> _Vizitatori;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -4359,11 +4363,14 @@ namespace Muzeu.Backend
     partial void OnActivChanged();
     partial void OnUltimaAutentificareChanging(System.Nullable<System.DateTime> value);
     partial void OnUltimaAutentificareChanged();
+    partial void OnIdVizitatorChanging(System.Nullable<int> value);
+    partial void OnIdVizitatorChanged();
     #endregion
 		
 		public Utilizatori()
 		{
 			this._Angajati = default(EntityRef<Angajati>);
+			this._Vizitatori = default(EntityRef<Vizitatori>);
 			OnCreated();
 		}
 		
@@ -4511,6 +4518,30 @@ namespace Muzeu.Backend
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IdVizitator", DbType="Int")]
+		public System.Nullable<int> IdVizitator
+		{
+			get
+			{
+				return this._IdVizitator;
+			}
+			set
+			{
+				if ((this._IdVizitator != value))
+				{
+					if (this._Vizitatori.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnIdVizitatorChanging(value);
+					this.SendPropertyChanging();
+					this._IdVizitator = value;
+					this.SendPropertyChanged("IdVizitator");
+					this.OnIdVizitatorChanged();
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Angajati_Utilizatori", Storage="_Angajati", ThisKey="IdAngajat", OtherKey="IdAngajat", IsForeignKey=true)]
 		public Angajati Angajati
 		{
@@ -4541,6 +4572,40 @@ namespace Muzeu.Backend
 						this._IdAngajat = default(Nullable<int>);
 					}
 					this.SendPropertyChanged("Angajati");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Vizitatori_Utilizatori", Storage="_Vizitatori", ThisKey="IdVizitator", OtherKey="IdVizitator", IsForeignKey=true)]
+		public Vizitatori Vizitatori
+		{
+			get
+			{
+				return this._Vizitatori.Entity;
+			}
+			set
+			{
+				Vizitatori previousValue = this._Vizitatori.Entity;
+				if (((previousValue != value) 
+							|| (this._Vizitatori.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Vizitatori.Entity = null;
+						previousValue.Utilizatori.Remove(this);
+					}
+					this._Vizitatori.Entity = value;
+					if ((value != null))
+					{
+						value.Utilizatori.Add(this);
+						this._IdVizitator = value.IdVizitator;
+					}
+					else
+					{
+						this._IdVizitator = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("Vizitatori");
 				}
 			}
 		}
@@ -4586,6 +4651,8 @@ namespace Muzeu.Backend
 		
 		private EntitySet<Vizite> _Vizite;
 		
+		private EntitySet<Utilizatori> _Utilizatori;
+		
     #region Extensibility Method Definitions
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
@@ -4607,6 +4674,7 @@ namespace Muzeu.Backend
 		public Vizitatori()
 		{
 			this._Vizite = new EntitySet<Vizite>(new Action<Vizite>(this.attach_Vizite), new Action<Vizite>(this.detach_Vizite));
+			this._Utilizatori = new EntitySet<Utilizatori>(new Action<Utilizatori>(this.attach_Utilizatori), new Action<Utilizatori>(this.detach_Utilizatori));
 			OnCreated();
 		}
 		
@@ -4743,6 +4811,19 @@ namespace Muzeu.Backend
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Vizitatori_Utilizatori", Storage="_Utilizatori", ThisKey="IdVizitator", OtherKey="IdVizitator")]
+		public EntitySet<Utilizatori> Utilizatori
+		{
+			get
+			{
+				return this._Utilizatori;
+			}
+			set
+			{
+				this._Utilizatori.Assign(value);
+			}
+		}
+		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -4770,6 +4851,18 @@ namespace Muzeu.Backend
 		}
 		
 		private void detach_Vizite(Vizite entity)
+		{
+			this.SendPropertyChanging();
+			entity.Vizitatori = null;
+		}
+		
+		private void attach_Utilizatori(Utilizatori entity)
+		{
+			this.SendPropertyChanging();
+			entity.Vizitatori = this;
+		}
+		
+		private void detach_Utilizatori(Utilizatori entity)
 		{
 			this.SendPropertyChanging();
 			entity.Vizitatori = null;

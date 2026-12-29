@@ -44,10 +44,15 @@ CREATE TABLE Utilizatori (
     NumeUtilizator      NVARCHAR(50)  NOT NULL CONSTRAINT UQ_Utilizatori_Nume UNIQUE,
     ParolaHash          NVARCHAR(64)  NOT NULL,   -- hash SHA-256 al parolei (64 caractere hex), niciodata parola in clar!
     Rol                NVARCHAR(20)  NOT NULL
-        CONSTRAINT CK_Utilizatori_Rol CHECK (Rol IN ('Admin', 'Curator', 'Casier', 'Ghid')),
+        CONSTRAINT CK_Utilizatori_Rol CHECK (Rol IN ('Admin', 'Curator', 'Casier', 'Ghid', 'Vizitator')),
     IdAngajat           INT NULL CONSTRAINT FK_Utilizatori_Angajati REFERENCES Angajati(IdAngajat),
+    IdVizitator         INT NULL,                 -- doar la rolul Vizitator; FK-ul se adauga dupa crearea tabelului Vizitatori
     Activ               BIT NOT NULL CONSTRAINT DF_Utilizatori_Activ DEFAULT (1),
-    UltimaAutentificare DATETIME NULL
+    UltimaAutentificare DATETIME NULL,
+    -- un cont apartine fie personalului, fie unui vizitator, niciodata ambelor
+    CONSTRAINT CK_Utilizatori_Vizitator CHECK (
+        (Rol = 'Vizitator' AND IdVizitator IS NOT NULL AND IdAngajat IS NULL)
+        OR (Rol <> 'Vizitator' AND IdVizitator IS NULL))
 );
 GO
 
@@ -178,6 +183,16 @@ CREATE TABLE Vizitatori (
     Telefon           NVARCHAR(20)  NULL,
     DataInregistrare  DATETIME NOT NULL CONSTRAINT DF_Vizitatori_Data DEFAULT (GETDATE())
 );
+GO
+
+-- Legatura cont -> vizitator (Utilizatori e creat inaintea tabelului Vizitatori)
+ALTER TABLE Utilizatori ADD CONSTRAINT FK_Utilizatori_Vizitatori
+    FOREIGN KEY (IdVizitator) REFERENCES Vizitatori(IdVizitator);
+GO
+
+-- Un vizitator are cel mult un cont (index filtrat, pentru ca angajatii au IdVizitator = NULL)
+CREATE UNIQUE INDEX UX_Utilizatori_IdVizitator
+    ON Utilizatori(IdVizitator) WHERE IdVizitator IS NOT NULL;
 GO
 
 CREATE TABLE TipuriBilet (

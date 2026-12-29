@@ -15,5 +15,7 @@ namespace Muzeu.Backend.DTOs
         public DateTime? UltimaAutentificare { get; set; }
         public int? IdAngajat { get; set; }
         public string NumeAngajat { get; set; }
+        public int? IdVizitator { get; set; }
+        public string NumeVizitator { get; set; }
     }
 }

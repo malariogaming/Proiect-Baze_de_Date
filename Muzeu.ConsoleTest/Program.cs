@@ -16,10 +16,11 @@ namespace Muzeu.ConsoleTest
             Console.OutputEncoding = Encoding.UTF8;   // ca să apară corect ă, ș, ț
 
             // Comenteaza un apel daca vrei sa rulezi doar testele pentru un singur serviciu.
-            //TesteazaExpozitii();
+            TesteazaExpozitii();
             //TesteazaArtefacte();
             //TesteazaProgram();
             //TesteazaAngajati();
+            TesteazaConturiVizitatori();
             //TesteazaTururi();
             //TesteazaVanzari();
             //TesteazaRapoarte();
@@ -521,6 +522,69 @@ namespace Muzeu.ConsoleTest
 
             if (utilizatori.Count == 0)
                 Console.WriteLine("  (niciun rezultat)");
+        }
+
+        // =====================================================================
+        // TESTE conturi de vizitator
+        // =====================================================================
+        static void TesteazaConturiVizitatori()
+        {
+            var angajati = new AngajatService();
+            var vanzari = new VanzareService();
+            const string user = "test_vizitator_cont";
+            const string email = "test.cont@email.ro";
+
+            StergeDateTestConturi(user, email);   // dacă un test anterior s-a oprit la mijloc
+
+            try
+            {
+                Titlu("CV1. Înregistrare vizitator (vizitator + cont)");
+                int idVizitator = angajati.InregistreazaVizitator(user, "Vizita2026", new Vizitatori
+                {
+                    Nume = "Test",
+                    Prenume = "Cont",
+                    Email = email
+                });
+                Console.WriteLine($"  OK: vizitator creat cu Id = {idVizitator}");
+
+                Titlu("CV2. Login ca vizitator");
+                angajati.Login(user, "Vizita2026");
+                var u = Sesiune.UtilizatorCurent;
+                bool corect = u.Rol == RoluriUtilizator.Vizitator && u.IdVizitator == idVizitator && u.NumeAfisat == "Test Cont";
+                Console.WriteLine($"  {(corect ? "OK" : "PROBLEMĂ")}: {u.NumeAfisat}, rol {u.Rol}, IdVizitator {u.IdVizitator}");
+
+                Titlu("CV3. Date greșite: utilizator și email folosite, parolă slabă (trebuie respinse)");
+                AsteaptaEroare(() => angajati.InregistreazaVizitator(user, "abc", new Vizitatori
+                {
+                    Nume = "Alt",
+                    Prenume = "Vizitator",
+                    Email = email
+                }));
+
+                Titlu("CV4. Reguli pentru contul de vizitator (trebuie respinse)");
+                int idCont = angajati.GetUtilizatori().Single(x => x.NumeUtilizator == user).IdUtilizator;
+                AsteaptaEroare(() => angajati.SchimbaRol(idCont, RoluriUtilizator.Admin));
+                AsteaptaEroare(() => angajati.CreeazaCont("test_viz_admin", "Parola2026", RoluriUtilizator.Vizitator, null));
+                AsteaptaEroare(() => vanzari.StergeVizitator(idVizitator));
+            }
+            finally
+            {
+                StergeDateTestConturi(user, email);
+                Console.WriteLine("\n  (contul și vizitatorul de test au fost șterse din bază)");
+            }
+        }
+
+        static void StergeDateTestConturi(string user, string email)
+        {
+            new AngajatService().Delogare();
+
+            using (var db = DbFactory.Create())
+            {
+                db.Utilizatori.DeleteAllOnSubmit(db.Utilizatori.Where(u => u.NumeUtilizator == user));
+                db.SubmitChanges();
+                db.Vizitatori.DeleteAllOnSubmit(db.Vizitatori.Where(z => z.Email == email));
+                db.SubmitChanges();
+            }
         }
 
         static void AfiseazaSesiune()
