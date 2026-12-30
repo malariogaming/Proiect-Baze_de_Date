@@ -24,7 +24,8 @@
                     <MouseBinding Gesture="LeftDoubleClick" Command="{Binding ModificaCommand}" />
                 </DataGrid.InputBindings>
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Titlu" Binding="{Binding Titlu}" Width="*" MinWidth="180" />
+                    <DataGridTextColumn Header="Titlu" Binding="{Binding Titlu}" Width="*" MinWidth="230"
+                                        ElementStyle="{StaticResource CelulaText}" />
                     <DataGridTextColumn Header="Tip" Binding="{Binding Tip}" />
                     <DataGridTextColumn Header="Perioada" Binding="{Binding Perioada}" />
                     <DataGridTextColumn Header="Stare" Binding="{Binding Status}" />

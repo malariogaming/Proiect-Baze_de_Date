@@ -33,6 +33,21 @@
         <DataTemplate DataType="{x:Type vm:ExpozitieIncheieViewModel}">
             <views:ExpozitieIncheieView />
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ArtefacteViewModel}">
+            <views:ArtefacteView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ArtefactEditViewModel}">
+            <views:ArtefactEditView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ArtefactMutaViewModel}">
+            <views:ArtefactMutaView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:RestaurareIncepeViewModel}">
+            <views:RestaurareIncepeView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:RestaurareFinalizeazaViewModel}">
+            <views:RestaurareFinalizeazaView />
+        </DataTemplate>
         <DataTemplate DataType="{x:Type vm:InLucruViewModel}">
             <views:InLucruView />
         </DataTemplate>
@@ -90,6 +105,11 @@
             <Setter Property="Background" Value="White" />
             <Setter Property="BorderBrush" Value="{StaticResource Linie}" />
             <Setter Property="RowHeight" Value="38" />
+        </Style>
+        <!-- Text lung în tabel: se scurtează cu „...” și apare întreg la trecerea mouse-ului -->
+        <Style x:Key="CelulaText" TargetType="TextBlock">
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}" />
         </Style>
         <Style TargetType="DataGridColumnHeader">
             <Setter Property="Background" Value="White" />

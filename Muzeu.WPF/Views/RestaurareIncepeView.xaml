@@ -1,0 +1,27 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.RestaurareIncepeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="{Binding Explicatie}" TextWrapping="Wrap" Margin="0,0,0,16" />
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <Label Content="Restaurator" Target="{Binding ElementName=cmbRestaurator}" />
+                <ComboBox x:Name="cmbRestaurator" ItemsSource="{Binding Restauratori}" SelectedValue="{Binding IdRestaurator}"
+                          DisplayMemberPath="Denumire" SelectedValuePath="Id" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <Label Content="Data de început" Target="{Binding ElementName=dpInceput}" />
+                <DatePicker x:Name="dpInceput" SelectedDate="{Binding DataInceput}" />
+            </StackPanel>
+        </Grid>
+        <Label Content="Ce lucrări se fac" Target="{Binding ElementName=txtDescriere}" Margin="0,12,0,0" />
+        <TextBox x:Name="txtDescriere" Text="{Binding Descriere, UpdateSourceTrigger=PropertyChanged}" MaxLength="500"
+                 Height="76" Padding="6" VerticalContentAlignment="Top" TextWrapping="Wrap" AcceptsReturn="True"
+                 VerticalScrollBarVisibility="Auto" />
+    </StackPanel>
+</UserControl>

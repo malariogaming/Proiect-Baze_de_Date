@@ -21,6 +21,18 @@ namespace Muzeu.WPF.Infrastructura
             throw new MuzeuException($"{numeCamp}: „{text}” nu este un număr valid. Exemplu: 1500,50.");
         }
 
+        /// <summary>La fel ca Citeste, dar pentru numere întregi (ex. ani).</summary>
+        public static int? CitesteIntreg(string text, string numeCamp)
+        {
+            if (string.IsNullOrWhiteSpace(text))
+                return null;
+
+            if (int.TryParse(text.Trim(), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int valoare))
+                return valoare;
+
+            throw new MuzeuException($"{numeCamp}: „{text}” nu este un număr întreg.");
+        }
+
         public static string Scrie(decimal? valoare)
         {
             return valoare.HasValue ? valoare.Value.ToString("0.##", Romana) : "";

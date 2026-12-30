@@ -1,0 +1,117 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.ArtefacteView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="40,32,40,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="3*" MinHeight="150" />
+            <RowDefinition Height="2*" MinHeight="150" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="0,0,0,16">
+            <Button DockPanel.Dock="Right" Content="Adaugă artefact" Command="{Binding AdaugaCommand}"
+                    Style="{StaticResource ButonPrincipal}" />
+            <TextBlock Text="Artefacte" Style="{StaticResource TitluPagina}" />
+        </DockPanel>
+
+        <!-- Filtrele se combină -->
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="3*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <Label Content="Caută după denumire, cod, autor sau material" Target="{Binding ElementName=txtCautare}" />
+                <TextBox x:Name="txtCautare" Text="{Binding Cautare, UpdateSourceTrigger=PropertyChanged, Delay=300}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <Label Content="Categoria" Target="{Binding ElementName=cmbCategorie}" />
+                <ComboBox x:Name="cmbCategorie" ItemsSource="{Binding Categorii}" SelectedValue="{Binding IdCategorie}"
+                          DisplayMemberPath="Denumire" SelectedValuePath="Id" />
+            </StackPanel>
+            <StackPanel Grid.Column="4">
+                <Label Content="Starea" Target="{Binding ElementName=cmbStare}" />
+                <ComboBox x:Name="cmbStare" ItemsSource="{Binding Stari}" SelectedItem="{Binding Stare}" />
+            </StackPanel>
+            <StackPanel Grid.Column="6">
+                <Label Content="Locația" Target="{Binding ElementName=cmbLocatie}" />
+                <ComboBox x:Name="cmbLocatie" ItemsSource="{Binding Locatii}" SelectedValue="{Binding IdLocatie}"
+                          DisplayMemberPath="Denumire" SelectedValuePath="Id" />
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,12">
+            <Button Content="Modifică" Command="{Binding ModificaCommand}" Style="{StaticResource ButonSecundar}" />
+            <Button Content="Mută" Command="{Binding MutaCommand}" Style="{StaticResource ButonSecundar}" Margin="8,0,0,0" />
+            <Button Content="{Binding TextRestaurare}" Command="{Binding RestaurareCommand}" Style="{StaticResource ButonSecundar}" Margin="8,0,0,0" />
+            <Button Content="Șterge" Command="{Binding StergeCommand}" Style="{StaticResource ButonSecundar}" Margin="8,0,0,0" />
+        </StackPanel>
+
+        <DataGrid Grid.Row="3" ItemsSource="{Binding Artefacte}" SelectedItem="{Binding Selectat}">
+            <DataGrid.InputBindings>
+                <MouseBinding Gesture="LeftDoubleClick" Command="{Binding ModificaCommand}" />
+            </DataGrid.InputBindings>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Cod" Binding="{Binding CodInventar}" />
+                <DataGridTextColumn Header="Denumire" Binding="{Binding Denumire}" Width="*" MinWidth="190"
+                                    ElementStyle="{StaticResource CelulaText}" />
+                <DataGridTextColumn Header="Categoria" Binding="{Binding Categorie}" />
+                <DataGridTextColumn Header="Perioada" Binding="{Binding Perioada}" />
+                <DataGridTextColumn Header="Starea" Binding="{Binding StareConservare}" />
+                <DataGridTextColumn Header="Locația" Binding="{Binding Locatie}" Width="210"
+                                    ElementStyle="{StaticResource CelulaText}" />
+                <DataGridTemplateColumn Header="Restaurare" SortMemberPath="InRestaurare">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="în curs" FontWeight="SemiBold"
+                                       Visibility="{Binding InRestaurare, Converter={StaticResource VizibilDaca}}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+        <TextBlock Grid.Row="3" Text="Niciun artefact nu se potrivește filtrelor." Style="{StaticResource TextSecundar}"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                   Visibility="{Binding ListaGoala, Converter={StaticResource VizibilDaca}}" />
+
+        <!-- Istoricul artefactului selectat -->
+        <TextBlock Grid.Row="4" Text="Selectează un artefact ca să îi vezi mutările și restaurările."
+                   Style="{StaticResource TextSecundar}" Margin="0,18,0,0"
+                   Visibility="{Binding FaraSelectie, Converter={StaticResource VizibilDaca}}" />
+        <Grid Grid.Row="4" Margin="0,18,0,0"
+              Visibility="{Binding AreSelectie, Converter={StaticResource VizibilDaca}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="24" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Mutări" FontFamily="{StaticResource FontTitlu}" FontSize="19" Margin="0,0,0,8" />
+                <DataGrid ItemsSource="{Binding Mutari}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Data" Binding="{Binding DataMutare, StringFormat=dd.MM.yyyy HH:mm}" />
+                        <DataGridTextColumn Header="Din" Binding="{Binding De}" Width="*" ElementStyle="{StaticResource CelulaText}" />
+                        <DataGridTextColumn Header="În" Binding="{Binding La}" Width="*" ElementStyle="{StaticResource CelulaText}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+            <DockPanel Grid.Column="2">
+                <TextBlock DockPanel.Dock="Top" Text="Restaurări" FontFamily="{StaticResource FontTitlu}" FontSize="19" Margin="0,0,0,8" />
+                <DataGrid ItemsSource="{Binding Restaurari}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Perioada" Binding="{Binding Perioada}" />
+                        <DataGridTextColumn Header="Lucrări" Binding="{Binding Descriere}" Width="*" ElementStyle="{StaticResource CelulaText}" />
+                        <DataGridTextColumn Header="Cost (lei)" Binding="{Binding Cost, StringFormat=N2}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Grid>
+    </Grid>
+</UserControl>

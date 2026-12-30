@@ -1,0 +1,10 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.ArtefactMutaView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="{Binding Explicatie}" TextWrapping="Wrap" Margin="0,0,0,16" />
+        <Label Content="Mută în" Target="{Binding ElementName=cmbDestinatie}" />
+        <ComboBox x:Name="cmbDestinatie" ItemsSource="{Binding Destinatii}" SelectedItem="{Binding Destinatie}"
+                  DisplayMemberPath="Denumire" />
+    </StackPanel>
+</UserControl>

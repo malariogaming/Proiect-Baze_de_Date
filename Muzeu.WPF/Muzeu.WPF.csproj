@@ -69,6 +69,26 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\ArtefacteView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ArtefactEditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ArtefactMutaView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\RestaurareIncepeView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\RestaurareFinalizeazaView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="LoginWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -109,6 +129,26 @@
     <Compile Include="ViewModels\ExpozitieIncheieViewModel.cs" />
     <Compile Include="Infrastructura\FormularViewModel.cs" />
     <Compile Include="Infrastructura\Numere.cs" />
+    <Compile Include="Views\ArtefacteView.xaml.cs">
+      <DependentUpon>ArtefacteView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ViewModels\ArtefacteViewModel.cs" />
+    <Compile Include="Views\ArtefactEditView.xaml.cs">
+      <DependentUpon>ArtefactEditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ViewModels\ArtefactEditViewModel.cs" />
+    <Compile Include="Views\ArtefactMutaView.xaml.cs">
+      <DependentUpon>ArtefactMutaView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ViewModels\ArtefactMutaViewModel.cs" />
+    <Compile Include="Views\RestaurareIncepeView.xaml.cs">
+      <DependentUpon>RestaurareIncepeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ViewModels\RestaurareIncepeViewModel.cs" />
+    <Compile Include="Views\RestaurareFinalizeazaView.xaml.cs">
+      <DependentUpon>RestaurareFinalizeazaView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ViewModels\RestaurareFinalizeazaViewModel.cs" />
     <Compile Include="LoginWindow.xaml.cs">
       <DependentUpon>LoginWindow.xaml</DependentUpon>
       <SubType>Code</SubType>

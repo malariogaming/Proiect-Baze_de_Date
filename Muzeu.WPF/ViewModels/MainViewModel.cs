@@ -80,7 +80,7 @@ namespace Muzeu.WPF.ViewModels
             if (admin || rol == RoluriUtilizator.Curator)
             {
                 meniu.Add(new ElementMeniu("Expoziții", () => new ExpozitiiViewModel()));
-                meniu.Add(InLucru("Artefacte"));
+                meniu.Add(new ElementMeniu("Artefacte", () => new ArtefacteViewModel()));
             }
 
             if (admin)

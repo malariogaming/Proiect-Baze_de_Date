@@ -1,0 +1,24 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.RestaurareFinalizeazaView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="{Binding Explicatie}" TextWrapping="Wrap" Margin="0,0,0,16" />
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <Label Content="Data de finalizare" Target="{Binding ElementName=dpSfarsit}" />
+                <DatePicker x:Name="dpSfarsit" SelectedDate="{Binding DataSfarsit}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <Label Content="Starea după restaurare" Target="{Binding ElementName=cmbStare}" />
+                <ComboBox x:Name="cmbStare" ItemsSource="{Binding Stari}" SelectedItem="{Binding StareNoua}" />
+            </StackPanel>
+        </Grid>
+        <Label Content="Cost (lei, opțional)" Target="{Binding ElementName=txtCost}" Margin="0,12,0,0" />
+        <TextBox x:Name="txtCost" Text="{Binding Cost, UpdateSourceTrigger=PropertyChanged}" Width="240" HorizontalAlignment="Left" />
+    </StackPanel>
+</UserControl>
