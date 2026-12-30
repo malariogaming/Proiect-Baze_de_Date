@@ -84,10 +84,10 @@ namespace Muzeu.WPF.ViewModels
             }
 
             if (admin)
-                meniu.Add(InLucru("Tururi ghidate"));
+                meniu.Add(new ElementMeniu("Tururi ghidate", () => new TururiViewModel()));
 
             if (rol == RoluriUtilizator.Ghid)
-                meniu.Add(InLucru("Tururile mele"));
+                meniu.Add(new ElementMeniu("Tururile mele", () => new TururileMeleViewModel()));
 
             if (admin || rol == RoluriUtilizator.Casier)
             {

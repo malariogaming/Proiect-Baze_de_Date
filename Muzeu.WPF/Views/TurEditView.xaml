@@ -1,0 +1,66 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.TurEditView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,12">
+                <Label Content="Data" Target="{Binding ElementName=dpData}" />
+                <DatePicker x:Name="dpData" SelectedDate="{Binding Data}" />
+            </StackPanel>
+            <Grid Grid.Column="2" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <Label Content="Ora" Target="{Binding ElementName=txtOra}" />
+                    <TextBox x:Name="txtOra" Text="{Binding Ora, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <Label Content="Durata (minute)" Target="{Binding ElementName=txtDurata}" />
+                    <TextBox x:Name="txtDurata" Text="{Binding Durata, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+            </Grid>
+            <TextBlock Grid.Row="1" Grid.ColumnSpan="3" Text="{Binding ProgramZi}" Style="{StaticResource TextSecundar}"
+                       FontSize="12" Margin="0,-6,0,14" />
+            <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,0,12">
+                <Label Content="Expoziția" Target="{Binding ElementName=cmbExpozitie}" />
+                <ComboBox x:Name="cmbExpozitie" ItemsSource="{Binding Expozitii}" SelectedValue="{Binding IdExpozitie}"
+                          DisplayMemberPath="Denumire" SelectedValuePath="Id" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,0,0,12">
+                <Label Content="Ghidul (doar cei liberi)" Target="{Binding ElementName=cmbGhid}" />
+                <ComboBox x:Name="cmbGhid" ItemsSource="{Binding Ghizi}" SelectedValue="{Binding IdGhid}"
+                          DisplayMemberPath="Denumire" SelectedValuePath="Id" />
+            </StackPanel>
+            <StackPanel Grid.Row="3" Grid.Column="0" Margin="0,0,0,12">
+                <Label Content="Limba" Target="{Binding ElementName=cmbLimba}" />
+                <ComboBox x:Name="cmbLimba" ItemsSource="{Binding Limbi}" SelectedItem="{Binding Limba}" />
+            </StackPanel>
+            <StackPanel Grid.Row="3" Grid.Column="2" Margin="0,0,0,12">
+                <Label Content="Număr maxim de participanți" Target="{Binding ElementName=txtNrMaxim}" />
+                <TextBox x:Name="txtNrMaxim" Text="{Binding NrMaxim, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel Grid.Row="4" Grid.Column="0" Margin="0,0,0,12">
+                <Label Content="Supliment la bilet (lei)" Target="{Binding ElementName=txtPret}" />
+                <TextBox x:Name="txtPret" Text="{Binding Pret, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+        </Grid>
+        <TextBlock Text="Niciun ghid nu e liber în intervalul ales. Schimbă ziua sau ora." FontWeight="SemiBold"
+                   Visibility="{Binding NiciunGhidLiber, Converter={StaticResource VizibilDaca}}" />
+    </StackPanel>
+</UserControl>

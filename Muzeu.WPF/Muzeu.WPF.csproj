@@ -121,6 +121,22 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\TururiView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\TururileMeleView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\TurEditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\TurAnuleazaView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="LoginWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -213,6 +229,23 @@
     <Compile Include="ViewModels\ContNouViewModel.cs" />
     <Compile Include="ViewModels\ContRolViewModel.cs" />
     <Compile Include="ViewModels\ContParolaViewModel.cs" />
+    <Compile Include="Views\TururiView.xaml.cs">
+      <DependentUpon>TururiView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TururileMeleView.xaml.cs">
+      <DependentUpon>TururileMeleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TurEditView.xaml.cs">
+      <DependentUpon>TurEditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TurAnuleazaView.xaml.cs">
+      <DependentUpon>TurAnuleazaView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ViewModels\TururiViewModel.cs" />
+    <Compile Include="ViewModels\TururileMeleViewModel.cs" />
+    <Compile Include="ViewModels\TurEditViewModel.cs" />
+    <Compile Include="ViewModels\TurAnuleazaViewModel.cs" />
+    <Compile Include="ViewModels\ListaTururiViewModel.cs" />
     <Compile Include="LoginWindow.xaml.cs">
       <DependentUpon>LoginWindow.xaml</DependentUpon>
       <SubType>Code</SubType>

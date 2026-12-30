@@ -69,6 +69,18 @@
         <DataTemplate DataType="{x:Type vm:ContParolaViewModel}">
             <views:ContParolaView />
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TururiViewModel}">
+            <views:TururiView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TururileMeleViewModel}">
+            <views:TururileMeleView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TurEditViewModel}">
+            <views:TurEditView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TurAnuleazaViewModel}">
+            <views:TurAnuleazaView />
+        </DataTemplate>
         <DataTemplate DataType="{x:Type vm:InLucruViewModel}">
             <views:InLucruView />
         </DataTemplate>

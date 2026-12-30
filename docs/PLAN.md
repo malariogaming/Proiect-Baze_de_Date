@@ -105,6 +105,6 @@ Total: 15 ore, plus 3 rezervă. Zilele nu trebuie să fie consecutive.
 |---|---|
 | Rolul Vizitator în backend | gata |
 | T01 | gata |
-| T02-T07 | gata |
-| T08 | în lucru: cod scris, de testat |
-| T09-T14 | de făcut |
+| T02-T08 | gata |
+| T09 | în lucru: cod scris, de testat |
+| T10-T14 | de făcut |

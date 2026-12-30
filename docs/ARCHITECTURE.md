@@ -109,7 +109,7 @@ Muzeu.WPF/
 | `TablouDeBordView` | `TablouDeBordViewModel` | `GetTablouDeBord` |
 | `ExpozitiiView` + formular | `ExpozitiiViewModel`, `ExpozitieEditViewModel`, `ExpozitieIncheieViewModel` | `GetAll`, `Cauta`, `GetById`, `GetSali`, `GetCuratori`, `Adauga`, `Modifica`, `Incheie`, `Sterge` |
 | `ArtefacteView` + formulare | `ArtefacteViewModel`, `ArtefactEditViewModel`, `ArtefactMutaViewModel`, `RestaurareIncepeViewModel`, `RestaurareFinalizeazaViewModel` | `Cauta`, `GetById`, `GenereazaCodInventar`, `GetCategorii`, `Adauga`, `Modifica`, `MutaInExpozitie`, `MutaInDepozit`, `GetIstoricLocatii`, `GetRestaurari`, `GetRestauratori`, `IncepeRestaurare`, `FinalizeazaRestaurare` |
-| `TururiView` + formular | `TururiViewModel`, `TurEditViewModel` | `GetTururiViitoare`, `GetExpozitiiDeschise`, `GetGhiziDisponibili`, `Adauga`, `Modifica`, `AnuleazaTur` |
+| `TururiView` + formulare | `TururiViewModel`, `TurEditViewModel`, `TurAnuleazaViewModel` | `GetTururi`, `GetParticipanti`, `GetExpozitiiDeschise`, `GetGhiziDisponibili`, `Adauga`, `Modifica`, `AnuleazaTur` |
 | `TururileMeleView` | `TururileMeleViewModel` | `GetTururi` cu `idGhid` din sesiune, `GetParticipanti` |
 | `RezervariView` | `RezervariViewModel` | `GetVizite`, `GetDetalii`, `Confirma`, `MarcheazaEfectuata`, `Anuleaza` |
 | `VizitatoriView` + formular | `VizitatoriViewModel` | `CautaVizitatori`, `AdaugaVizitator`, `ModificaVizitator`, `StergeVizitator` |
