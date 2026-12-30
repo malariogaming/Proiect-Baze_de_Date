@@ -116,8 +116,8 @@ Muzeu.WPF/
 | `PersonalView`, cu filele de mai jos | `PersonalViewModel` | - |
 | `AngajatiView` + formular | `AngajatiViewModel`, `AngajatEditViewModel` | `GetAngajati`, `GetAngajatById`, `AdaugaAngajat`, `ModificaAngajat`, `DezactiveazaAngajat`, `ReactiveazaAngajat`, `StergeAngajat` |
 | `ConturiView` + formulare | `ConturiViewModel`, `ContNouViewModel`, `ContRolViewModel`, `ContParolaViewModel` | `GetUtilizatori`, `GetAngajatiFaraCont`, `CreeazaCont`, `SchimbaRol`, `ReseteazaParola`, `DezactiveazaCont`, `ReactiveazaCont` |
-| `DescoperaView` | `DescoperaViewModel` | `GetActive`, `GetById`, `GetByExpozitie` (fără valoarea estimată) |
-| `CumparaBileteView` | `CumparaBileteViewModel` | `GetTipuriBilet`, `GetExpozitiiDeschise`, `GetTururiDisponibile`, `GetProgramPentruData`, `CalculeazaPret`, `Rezerva`, `Confirma` |
+| `DescoperaView` | `DescoperaViewModel` | `GetActive`, `GetById`, `GetByExpozitie` (fără valoarea estimată), `GetFeedback` (părerile vizitatorilor) |
+| `CumparaBileteView` + plata simulată | `CumparaBileteViewModel`, `PlataViewModel` | `GetTipuriBilet`, `GetExpozitiiDeschise`, `GetTururiViitoare`, `GetProgramPentruData`, `CalculeazaPret`, `Rezerva`, `Confirma` |
 | `RezervarileMeleView` | `RezervarileMeleViewModel` | `GetVizite` cu `idVizitator` din sesiune, `GetDetalii`, `Confirma`, `Anuleaza`, `AdaugaFeedback` |
 
 ## 7. Fluxuri importante

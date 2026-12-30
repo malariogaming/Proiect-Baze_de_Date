@@ -61,14 +61,23 @@ namespace Muzeu.WPF.ViewModels
         }
 
         /// <summary>Ce ecrane vede fiecare rol (tabelul din docs/ARCHITECTURE.md).</summary>
-        private static List<ElementMeniu> ConstruiesteMeniu(string rol)
+        private List<ElementMeniu> ConstruiesteMeniu(string rol)
         {
             var meniu = new List<ElementMeniu>();
 
             if (rol == RoluriUtilizator.Vizitator)
             {
-                meniu.Add(InLucru("Descoperă expozițiile"));
-                meniu.Add(InLucru("Cumpără bilete"));
+                // din pagina unei expoziții se poate trece direct la bilete, cu expoziția deja aleasă
+                int? expozitieAleasa = null;
+                var cumpara = new ElementMeniu("Cumpără bilete", () => new CumparaBileteViewModel(expozitieAleasa));
+
+                meniu.Add(new ElementMeniu("Descoperă expozițiile", () => new DescoperaViewModel(idExpozitie =>
+                {
+                    expozitieAleasa = idExpozitie;
+                    ElementSelectat = cumpara;
+                    expozitieAleasa = null;
+                })));
+                meniu.Add(cumpara);
                 meniu.Add(InLucru("Rezervările mele"));
                 return meniu;
             }

@@ -1,0 +1,102 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.DescoperaView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="290" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Margin="40,32,0,24">
+            <TextBlock DockPanel.Dock="Top" Text="Expozițiile de azi" Style="{StaticResource TitluPagina}" FontSize="24" Margin="0,0,0,16" />
+            <ListBox ItemsSource="{Binding Expozitii}" SelectedItem="{Binding Selectata}" Background="Transparent"
+                     BorderThickness="0" Padding="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Cursor" Value="Hand" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListBoxItem">
+                                    <Border x:Name="Fundal" Background="Transparent" BorderBrush="{StaticResource Linie}"
+                                            BorderThickness="4,0,0,0" Padding="14,10" Margin="0,0,0,6">
+                                        <ContentPresenter />
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Fundal" Property="Background" Value="White" />
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="Fundal" Property="Background" Value="White" />
+                                            <Setter TargetName="Fundal" Property="BorderBrush" Value="{StaticResource Ocru}" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <TextBlock Text="{Binding Titlu}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding Perioada}" Style="{StaticResource TextSecundar}" FontSize="12" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+
+        <TextBlock Grid.Column="1" Text="Nu este deschisă nicio expoziție azi." Style="{StaticResource TextSecundar}"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                   Visibility="{Binding FaraSelectie, Converter={StaticResource VizibilDaca}}" />
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto"
+                      Visibility="{Binding AreSelectie, Converter={StaticResource VizibilDaca}}">
+            <StackPanel Margin="40,32,40,24">
+                <TextBlock Text="{Binding Selectata.Titlu}" Style="{StaticResource TitluPagina}" FontSize="34" />
+                <TextBlock Text="{Binding Selectata.Sala}" Style="{StaticResource TextSecundar}" FontSize="16" Margin="0,4,0,0" />
+                <TextBlock Text="{Binding Descriere}" TextWrapping="Wrap" FontSize="16" Margin="0,16,0,0" />
+                <DockPanel Margin="0,20,0,0" LastChildFill="False">
+                    <Button Content="Cumpără bilete" Command="{Binding CumparaCommand}" Style="{StaticResource ButonPrincipal}" />
+                    <TextBlock Text="{Binding Supliment}" VerticalAlignment="Center" Margin="16,0,0,0" />
+                </DockPanel>
+
+                <TextBlock Text="Ce poți vedea" FontFamily="{StaticResource FontTitlu}" FontSize="22" Margin="0,32,0,10" />
+                <!-- ca etichetele de lângă exponate -->
+                <ItemsControl ItemsSource="{Binding Artefacte}" Focusable="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="2" Margin="0,0,-12,0" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="White" Padding="16,12" Margin="0,0,12,12">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Denumire}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Detalii}" Style="{StaticResource TextSecundar}" Margin="0,3,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Text="Părerile vizitatorilor" FontFamily="{StaticResource FontTitlu}" FontSize="22" Margin="0,20,0,4" />
+                <TextBlock Text="{Binding Nota}" Style="{StaticResource TextSecundar}" Margin="0,0,0,10" />
+                <ItemsControl ItemsSource="{Binding Pareri}" Focusable="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="{StaticResource Linie}" BorderThickness="0,1,0,0" Padding="0,12">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Stele}" FontSize="17" Foreground="{StaticResource Patina}" />
+                                    <TextBlock Text="{Binding Comentariu}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                    <TextBlock Text="{Binding Autor}" Style="{StaticResource TextSecundar}" FontSize="12" Margin="0,4,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

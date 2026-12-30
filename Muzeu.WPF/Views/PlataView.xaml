@@ -1,0 +1,10 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.PlataView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="De plată" Style="{StaticResource TextSecundar}" />
+        <TextBlock Text="{Binding TextTotal}" FontSize="30" FontWeight="SemiBold" Margin="0,0,0,14" />
+        <TextBlock Text="Plata este simulată: nu se cer date de card. Dacă renunți acum, rezervarea rămâne și o poți plăti mai târziu."
+                   TextWrapping="Wrap" />
+    </StackPanel>
+</UserControl>

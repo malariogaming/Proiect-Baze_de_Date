@@ -153,6 +153,18 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\DescoperaView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\CumparaBileteView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\PlataView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="LoginWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -279,6 +291,18 @@
     <Compile Include="ViewModels\VizitatoriViewModel.cs" />
     <Compile Include="ViewModels\VizitatorEditViewModel.cs" />
     <Compile Include="ViewModels\ListaViziteViewModel.cs" />
+    <Compile Include="Views\DescoperaView.xaml.cs">
+      <DependentUpon>DescoperaView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\CumparaBileteView.xaml.cs">
+      <DependentUpon>CumparaBileteView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PlataView.xaml.cs">
+      <DependentUpon>PlataView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ViewModels\DescoperaViewModel.cs" />
+    <Compile Include="ViewModels\CumparaBileteViewModel.cs" />
+    <Compile Include="ViewModels\PlataViewModel.cs" />
     <Compile Include="LoginWindow.xaml.cs">
       <DependentUpon>LoginWindow.xaml</DependentUpon>
       <SubType>Code</SubType>

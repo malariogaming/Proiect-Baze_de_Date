@@ -1,0 +1,93 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.CumparaBileteView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+        <StackPanel Margin="40,32,40,24" MaxWidth="900" HorizontalAlignment="Left">
+            <TextBlock Text="Cumpără bilete" Style="{StaticResource TitluPagina}" Margin="0,0,0,20" />
+
+            <Label Content="Tur ghidat" Target="{Binding ElementName=cmbTur}" />
+            <ComboBox x:Name="cmbTur" ItemsSource="{Binding Tururi}" SelectedValue="{Binding IdTur}"
+                      DisplayMemberPath="Denumire" SelectedValuePath="Id" />
+
+            <!-- la un tur, ziua, ora și expoziția sunt cele ale turului -->
+            <Grid Margin="0,14,0,0" IsEnabled="{Binding FaraTur}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="100" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <Label Content="Ziua vizitei" Target="{Binding ElementName=dpData}" />
+                    <DatePicker x:Name="dpData" SelectedDate="{Binding Data}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <Label Content="Ora" Target="{Binding ElementName=txtOra}" />
+                    <TextBox x:Name="txtOra" Text="{Binding Ora, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <StackPanel Grid.Column="4">
+                    <Label Content="Expoziția" Target="{Binding ElementName=cmbExpozitie}" />
+                    <ComboBox x:Name="cmbExpozitie" ItemsSource="{Binding Expozitii}" SelectedValue="{Binding IdExpozitie}"
+                              DisplayMemberPath="Denumire" SelectedValuePath="Id" />
+                </StackPanel>
+            </Grid>
+            <TextBlock Text="{Binding ProgramZi}" Style="{StaticResource TextSecundar}" FontSize="12" Margin="0,6,0,0" />
+
+            <Grid Margin="0,28,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="330" />
+                    <ColumnDefinition Width="40" />
+                    <ColumnDefinition Width="530" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="Câte bilete" FontFamily="{StaticResource FontTitlu}" FontSize="22" Margin="0,0,0,8" />
+                    <ItemsControl ItemsSource="{Binding Bilete}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{StaticResource Linie}" BorderThickness="0,1,0,0" Padding="0,8">
+                                    <DockPanel>
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                            <Button Content="−" Command="{Binding MinusCommand}" Style="{StaticResource ButonSecundar}"
+                                                    Width="34" Height="34" Padding="0" AutomationProperties.Name="Scoate un bilet" />
+                                            <TextBlock Text="{Binding Cantitate}" Width="36" TextAlignment="Center"
+                                                       VerticalAlignment="Center" FontWeight="SemiBold" />
+                                            <Button Content="+" Command="{Binding PlusCommand}" Style="{StaticResource ButonSecundar}"
+                                                    Width="34" Height="34" Padding="0" AutomationProperties.Name="Adaugă un bilet" />
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding Tip.Afisare}" VerticalAlignment="Center" />
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Prețul" FontFamily="{StaticResource FontTitlu}" FontSize="22" Margin="0,0,0,8" />
+                    <TextBlock Text="Alege cel puțin un bilet ca să vezi prețul." Style="{StaticResource TextSecundar}"
+                               Visibility="{Binding FaraBilete, Converter={StaticResource VizibilDaca}}" />
+                    <TextBlock Text="{Binding Avertisment}" TextWrapping="Wrap" FontWeight="SemiBold" />
+                    <StackPanel Visibility="{Binding AreBilete, Converter={StaticResource VizibilDaca}}">
+                        <DataGrid ItemsSource="{Binding Calcul.Linii}" CanUserSortColumns="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Bilet" Binding="{Binding TipBilet}" Width="*" ElementStyle="{StaticResource CelulaText}" />
+                                <DataGridTextColumn Header="Buc." Binding="{Binding Cantitate}" />
+                                <DataGridTextColumn Header="Preț" Binding="{Binding PretBaza, StringFormat=N2}" />
+                                <DataGridTextColumn Header="+ expoziție" Binding="{Binding SuplimentExpozitie, StringFormat=N2}" />
+                                <DataGridTextColumn Header="+ tur" Binding="{Binding SuplimentTur, StringFormat=N2}" />
+                                <DataGridTextColumn Header="Total" Binding="{Binding Total, StringFormat=N2}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <DockPanel Margin="0,16,0,0" LastChildFill="False">
+                            <TextBlock Text="{Binding TextTotal}" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <Button DockPanel.Dock="Right" Content="Rezervă și plătește" Command="{Binding RezervaCommand}"
+                                    Style="{StaticResource ButonPrincipal}" />
+                        </DockPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

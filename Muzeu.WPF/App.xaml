@@ -93,6 +93,15 @@
         <DataTemplate DataType="{x:Type vm:VizitatorEditViewModel}">
             <views:VizitatorEditView />
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DescoperaViewModel}">
+            <views:DescoperaView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CumparaBileteViewModel}">
+            <views:CumparaBileteView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PlataViewModel}">
+            <views:PlataView />
+        </DataTemplate>
         <DataTemplate DataType="{x:Type vm:InLucruViewModel}">
             <views:InLucruView />
         </DataTemplate>

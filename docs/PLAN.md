@@ -68,7 +68,7 @@ Total: 15 ore, plus 3 rezervă. Zilele nu trebuie să fie consecutive.
 
 ### T11 - Descoperă expozițiile și cumpără bilete
 - Estimare: 1,5 ore | Depinde de: T03, T09
-- Gata când: vizitatorul vede prețul, rezervă și plătește simulat, iar locurile turului scad
+- Gata când: vizitatorul vede artefactele și părerile altora, vede prețul, rezervă și plătește simulat, iar locurile turului scad
 - De știut: tranzacția din `VanzareService`
 
 ### T12 - Rezervările mele și feedback
@@ -105,6 +105,6 @@ Total: 15 ore, plus 3 rezervă. Zilele nu trebuie să fie consecutive.
 |---|---|
 | Rolul Vizitator în backend | gata |
 | T01 | gata |
-| T02-T09 | gata |
-| T10 | în lucru: cod scris, de testat |
-| T11-T14 | de făcut |
+| T02-T10 | gata (confirmarea și anularea se testează la T11) |
+| T11 | în lucru: cod scris, de testat |
+| T12-T14 | de făcut |

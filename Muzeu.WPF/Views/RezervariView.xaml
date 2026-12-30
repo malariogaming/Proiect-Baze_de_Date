@@ -64,7 +64,7 @@
             <StackPanel Grid.Column="2">
                 <TextBlock Text="Detalii" FontFamily="{StaticResource FontTitlu}" FontSize="19" Margin="0,0,0,8" />
                 <TextBlock Text="{Binding Detalii.DataCreare, StringFormat='Făcută pe {0:dd.MM.yyyy HH:mm}'}" Margin="0,0,0,6" />
-                <TextBlock Text="{Binding Detalii.Casier, StringFormat='Procesată de {0}', TargetNullValue='Făcută online sau neprocesată'}" Margin="0,0,0,6" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding Detalii.Casier, StringFormat='Procesată de {0}', TargetNullValue='Fără casier înregistrat'}" Margin="0,0,0,6" TextWrapping="Wrap" />
                 <TextBlock Text="{Binding Detalii.Observatii}" Style="{StaticResource TextSecundar}" />
             </StackPanel>
         </Grid>
