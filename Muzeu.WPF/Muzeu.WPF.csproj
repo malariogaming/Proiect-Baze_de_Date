@@ -137,6 +137,22 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\RezervariView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\VizitaAnuleazaView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\VizitatoriView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\VizitatorEditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="LoginWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -246,6 +262,23 @@
     <Compile Include="ViewModels\TurEditViewModel.cs" />
     <Compile Include="ViewModels\TurAnuleazaViewModel.cs" />
     <Compile Include="ViewModels\ListaTururiViewModel.cs" />
+    <Compile Include="Views\RezervariView.xaml.cs">
+      <DependentUpon>RezervariView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\VizitaAnuleazaView.xaml.cs">
+      <DependentUpon>VizitaAnuleazaView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\VizitatoriView.xaml.cs">
+      <DependentUpon>VizitatoriView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\VizitatorEditView.xaml.cs">
+      <DependentUpon>VizitatorEditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ViewModels\RezervariViewModel.cs" />
+    <Compile Include="ViewModels\VizitaAnuleazaViewModel.cs" />
+    <Compile Include="ViewModels\VizitatoriViewModel.cs" />
+    <Compile Include="ViewModels\VizitatorEditViewModel.cs" />
+    <Compile Include="ViewModels\ListaViziteViewModel.cs" />
     <Compile Include="LoginWindow.xaml.cs">
       <DependentUpon>LoginWindow.xaml</DependentUpon>
       <SubType>Code</SubType>

@@ -91,8 +91,8 @@ namespace Muzeu.WPF.ViewModels
 
             if (admin || rol == RoluriUtilizator.Casier)
             {
-                meniu.Add(InLucru("Rezervări"));
-                meniu.Add(InLucru("Vizitatori"));
+                meniu.Add(new ElementMeniu("Rezervări", () => new RezervariViewModel()));
+                meniu.Add(new ElementMeniu("Vizitatori", () => new VizitatoriViewModel()));
             }
 
             if (admin)

@@ -111,8 +111,8 @@ Muzeu.WPF/
 | `ArtefacteView` + formulare | `ArtefacteViewModel`, `ArtefactEditViewModel`, `ArtefactMutaViewModel`, `RestaurareIncepeViewModel`, `RestaurareFinalizeazaViewModel` | `Cauta`, `GetById`, `GenereazaCodInventar`, `GetCategorii`, `Adauga`, `Modifica`, `MutaInExpozitie`, `MutaInDepozit`, `GetIstoricLocatii`, `GetRestaurari`, `GetRestauratori`, `IncepeRestaurare`, `FinalizeazaRestaurare` |
 | `TururiView` + formulare | `TururiViewModel`, `TurEditViewModel`, `TurAnuleazaViewModel` | `GetTururi`, `GetParticipanti`, `GetExpozitiiDeschise`, `GetGhiziDisponibili`, `Adauga`, `Modifica`, `AnuleazaTur` |
 | `TururileMeleView` | `TururileMeleViewModel` | `GetTururi` cu `idGhid` din sesiune, `GetParticipanti` |
-| `RezervariView` | `RezervariViewModel` | `GetVizite`, `GetDetalii`, `Confirma`, `MarcheazaEfectuata`, `Anuleaza` |
-| `VizitatoriView` + formular | `VizitatoriViewModel` | `CautaVizitatori`, `AdaugaVizitator`, `ModificaVizitator`, `StergeVizitator` |
+| `RezervariView` + formular | `RezervariViewModel`, `VizitaAnuleazaViewModel` | `GetVizite`, `GetDetalii`, `Confirma`, `MarcheazaEfectuata`, `Anuleaza` |
+| `VizitatoriView` + formular | `VizitatoriViewModel`, `VizitatorEditViewModel` | `CautaVizitatori`, `GetVizitatorById`, `GetVizite`, `AdaugaVizitator`, `ModificaVizitator`, `StergeVizitator` |
 | `PersonalView`, cu filele de mai jos | `PersonalViewModel` | - |
 | `AngajatiView` + formular | `AngajatiViewModel`, `AngajatEditViewModel` | `GetAngajati`, `GetAngajatById`, `AdaugaAngajat`, `ModificaAngajat`, `DezactiveazaAngajat`, `ReactiveazaAngajat`, `StergeAngajat` |
 | `ConturiView` + formulare | `ConturiViewModel`, `ContNouViewModel`, `ContRolViewModel`, `ContParolaViewModel` | `GetUtilizatori`, `GetAngajatiFaraCont`, `CreeazaCont`, `SchimbaRol`, `ReseteazaParola`, `DezactiveazaCont`, `ReactiveazaCont` |

@@ -81,6 +81,18 @@
         <DataTemplate DataType="{x:Type vm:TurAnuleazaViewModel}">
             <views:TurAnuleazaView />
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:RezervariViewModel}">
+            <views:RezervariView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:VizitaAnuleazaViewModel}">
+            <views:VizitaAnuleazaView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:VizitatoriViewModel}">
+            <views:VizitatoriView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:VizitatorEditViewModel}">
+            <views:VizitatorEditView />
+        </DataTemplate>
         <DataTemplate DataType="{x:Type vm:InLucruViewModel}">
             <views:InLucruView />
         </DataTemplate>

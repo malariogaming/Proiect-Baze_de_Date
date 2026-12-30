@@ -1,0 +1,67 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.VizitatoriView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="40,32,40,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="3*" MinHeight="150" />
+            <RowDefinition Height="2*" MinHeight="150" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="0,0,0,20">
+            <Button DockPanel.Dock="Right" Content="Adaugă vizitator" Command="{Binding AdaugaCommand}"
+                    Style="{StaticResource ButonPrincipal}" />
+            <TextBlock Text="Vizitatori" Style="{StaticResource TitluPagina}" />
+        </DockPanel>
+
+        <DockPanel Grid.Row="1" Margin="0,0,0,12" LastChildFill="False">
+            <Label Content="Caută după nume/email/telefon" Target="{Binding ElementName=txtCautare}" Padding="0,0,10,0" VerticalAlignment="Center" />
+            <TextBox x:Name="txtCautare" Width="260" Text="{Binding Cautare, UpdateSourceTrigger=PropertyChanged, Delay=300}" />
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="Modifică" Command="{Binding ModificaCommand}" Style="{StaticResource ButonSecundar}" />
+                <Button Content="Șterge" Command="{Binding StergeCommand}" Style="{StaticResource ButonSecundar}" Margin="8,0,0,0" />
+            </StackPanel>
+        </DockPanel>
+
+        <Grid Grid.Row="2">
+            <DataGrid ItemsSource="{Binding Vizitatori}" SelectedItem="{Binding Selectat}">
+                <DataGrid.InputBindings>
+                    <MouseBinding Gesture="LeftDoubleClick" Command="{Binding ModificaCommand}" />
+                </DataGrid.InputBindings>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Nume" Binding="{Binding NumeComplet}" Width="*" MinWidth="160" ElementStyle="{StaticResource CelulaText}" />
+                    <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*" MinWidth="170" ElementStyle="{StaticResource CelulaText}" />
+                    <DataGridTextColumn Header="Telefon" Binding="{Binding Telefon}" Width="140" />
+                    <DataGridTextColumn Header="Înregistrat pe" Binding="{Binding DataInregistrare, StringFormat=dd.MM.yyyy}" />
+                    <DataGridTextColumn Header="Vizite" Binding="{Binding NrVizite}" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock Text="Niciun vizitator nu se potrivește." Style="{StaticResource TextSecundar}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Visibility="{Binding ListaGoala, Converter={StaticResource VizibilDaca}}" />
+        </Grid>
+
+        <TextBlock Grid.Row="3" Text="Selectează un vizitator ca să îi vezi vizitele."
+                   Style="{StaticResource TextSecundar}" Margin="0,18,0,0"
+                   Visibility="{Binding FaraSelectie, Converter={StaticResource VizibilDaca}}" />
+        <DockPanel Grid.Row="3" Margin="0,18,0,0"
+                   Visibility="{Binding AreSelectie, Converter={StaticResource VizibilDaca}}">
+            <TextBlock DockPanel.Dock="Top" Text="Vizite și rezervări" FontFamily="{StaticResource FontTitlu}" FontSize="19" Margin="0,0,0,8" />
+            <Grid>
+                <DataGrid ItemsSource="{Binding Vizite}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Data vizitei" Binding="{Binding DataVizita, StringFormat=dd.MM.yyyy HH:mm}" />
+                        <DataGridTextColumn Header="Turul" Binding="{Binding Tur, TargetNullValue=fără tur}" Width="*" ElementStyle="{StaticResource CelulaText}" />
+                        <DataGridTextColumn Header="Bilete" Binding="{Binding NrBilete}" />
+                        <DataGridTextColumn Header="Total (lei)" Binding="{Binding Total, StringFormat=N2}" />
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock Text="Nu are nicio vizită." Style="{StaticResource TextSecundar}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,40,0,0"
+                           Visibility="{Binding FaraVizite, Converter={StaticResource VizibilDaca}}" />
+            </Grid>
+        </DockPanel>
+    </Grid>
+</UserControl>

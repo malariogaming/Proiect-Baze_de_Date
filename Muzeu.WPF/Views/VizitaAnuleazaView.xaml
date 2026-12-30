@@ -1,0 +1,9 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.VizitaAnuleazaView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="{Binding Explicatie}" TextWrapping="Wrap" Margin="0,0,0,16" />
+        <Label Content="Motivul (opțional)" Target="{Binding ElementName=txtMotiv}" />
+        <TextBox x:Name="txtMotiv" Text="{Binding Motiv, UpdateSourceTrigger=PropertyChanged}" MaxLength="100" />
+    </StackPanel>
+</UserControl>
