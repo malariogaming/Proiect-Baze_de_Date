@@ -1,0 +1,43 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.AngajatiView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="0,18,0,0">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12" LastChildFill="False">
+            <Label Content="Funcția" Target="{Binding ElementName=cmbFunctie}" Padding="0,0,10,0" VerticalAlignment="Center" />
+            <ComboBox x:Name="cmbFunctie" Width="170" ItemsSource="{Binding Functii}" SelectedItem="{Binding Functie}" />
+            <CheckBox Content="Arată și inactivii" IsChecked="{Binding CuInactivi}" Margin="16,0,0,0" VerticalAlignment="Center" />
+            <Button DockPanel.Dock="Right" Content="Adaugă angajat" Command="{Binding AdaugaCommand}" Style="{StaticResource ButonPrincipal}" />
+        </DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,12">
+            <Button Content="Modifică" Command="{Binding ModificaCommand}" Style="{StaticResource ButonSecundar}" />
+            <Button Content="Creează cont" Command="{Binding ContCommand}" Style="{StaticResource ButonSecundar}" Margin="8,0,0,0" />
+            <Button Content="{Binding TextActivare}" Command="{Binding ActivareCommand}" Style="{StaticResource ButonSecundar}" Margin="8,0,0,0" />
+            <Button Content="Șterge" Command="{Binding StergeCommand}" Style="{StaticResource ButonSecundar}" Margin="8,0,0,0" />
+        </StackPanel>
+        <Grid>
+            <DataGrid ItemsSource="{Binding Lista}" SelectedItem="{Binding Selectat}">
+                <DataGrid.InputBindings>
+                    <MouseBinding Gesture="LeftDoubleClick" Command="{Binding ModificaCommand}" />
+                </DataGrid.InputBindings>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Nume" Binding="{Binding NumeComplet}" Width="*" MinWidth="150" ElementStyle="{StaticResource CelulaText}" />
+                    <DataGridTextColumn Header="Funcția" Binding="{Binding Functie}" />
+                    <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*" MinWidth="170" ElementStyle="{StaticResource CelulaText}" />
+                    <DataGridTextColumn Header="Telefon" Binding="{Binding Telefon}" />
+                    <DataGridTextColumn Header="Angajat din" Binding="{Binding DataAngajarii, StringFormat=dd.MM.yyyy}" />
+                    <DataGridTextColumn Header="Cont" Binding="{Binding NumeUtilizator, TargetNullValue=fără cont}" />
+                    <DataGridTemplateColumn Header="Stare" SortMemberPath="Activ">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Style="{StaticResource TextActiv}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock Text="Niciun angajat cu această funcție." Style="{StaticResource TextSecundar}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Visibility="{Binding ListaGoala, Converter={StaticResource VizibilDaca}}" />
+        </Grid>
+    </DockPanel>
+</UserControl>

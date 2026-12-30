@@ -1,0 +1,9 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.ContRolView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="{Binding Explicatie}" TextWrapping="Wrap" Margin="0,0,0,16" />
+        <Label Content="Rolul" Target="{Binding ElementName=cmbRol}" />
+        <ComboBox x:Name="cmbRol" ItemsSource="{Binding Roluri}" SelectedItem="{Binding Rol}" />
+    </StackPanel>
+</UserControl>

@@ -89,6 +89,38 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\PersonalView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\AngajatiView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\AngajatEditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ConturiView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ContNouView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ContRolView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ContParolaView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ParolaNouaView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="LoginWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -127,6 +159,7 @@
       <DependentUpon>ExpozitieIncheieView.xaml</DependentUpon>
     </Compile>
     <Compile Include="ViewModels\ExpozitieIncheieViewModel.cs" />
+    <Compile Include="Infrastructura\FormularParolaViewModel.cs" />
     <Compile Include="Infrastructura\FormularViewModel.cs" />
     <Compile Include="Infrastructura\Numere.cs" />
     <Compile Include="Views\ArtefacteView.xaml.cs">
@@ -149,6 +182,37 @@
       <DependentUpon>RestaurareFinalizeazaView.xaml</DependentUpon>
     </Compile>
     <Compile Include="ViewModels\RestaurareFinalizeazaViewModel.cs" />
+    <Compile Include="Views\PersonalView.xaml.cs">
+      <DependentUpon>PersonalView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\AngajatiView.xaml.cs">
+      <DependentUpon>AngajatiView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\AngajatEditView.xaml.cs">
+      <DependentUpon>AngajatEditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ConturiView.xaml.cs">
+      <DependentUpon>ConturiView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ContNouView.xaml.cs">
+      <DependentUpon>ContNouView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ContRolView.xaml.cs">
+      <DependentUpon>ContRolView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ContParolaView.xaml.cs">
+      <DependentUpon>ContParolaView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ParolaNouaView.xaml.cs">
+      <DependentUpon>ParolaNouaView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ViewModels\PersonalViewModel.cs" />
+    <Compile Include="ViewModels\AngajatiViewModel.cs" />
+    <Compile Include="ViewModels\AngajatEditViewModel.cs" />
+    <Compile Include="ViewModels\ConturiViewModel.cs" />
+    <Compile Include="ViewModels\ContNouViewModel.cs" />
+    <Compile Include="ViewModels\ContRolViewModel.cs" />
+    <Compile Include="ViewModels\ContParolaViewModel.cs" />
     <Compile Include="LoginWindow.xaml.cs">
       <DependentUpon>LoginWindow.xaml</DependentUpon>
       <SubType>Code</SubType>

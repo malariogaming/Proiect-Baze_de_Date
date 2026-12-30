@@ -1,0 +1,11 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.PersonalView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="40,32,40,24">
+        <TextBlock DockPanel.Dock="Top" Text="Angajați și conturi" Style="{StaticResource TitluPagina}" Margin="0,0,0,12" />
+        <TabControl SelectedIndex="{Binding Fila}">
+            <TabItem Header="Angajați" Content="{Binding Angajati}" />
+            <TabItem Header="Conturi" Content="{Binding Conturi}" />
+        </TabControl>
+    </DockPanel>
+</UserControl>

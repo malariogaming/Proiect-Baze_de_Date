@@ -1,0 +1,40 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.AngajatEditView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="16" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,12">
+            <Label Content="Nume" Target="{Binding ElementName=txtNume}" />
+            <TextBox x:Name="txtNume" Text="{Binding Angajat.Nume, UpdateSourceTrigger=PropertyChanged}" MaxLength="50" />
+        </StackPanel>
+        <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,12">
+            <Label Content="Prenume" Target="{Binding ElementName=txtPrenume}" />
+            <TextBox x:Name="txtPrenume" Text="{Binding Angajat.Prenume, UpdateSourceTrigger=PropertyChanged}" MaxLength="50" />
+        </StackPanel>
+        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,0,12">
+            <Label Content="Funcția" Target="{Binding ElementName=cmbFunctie}" />
+            <ComboBox x:Name="cmbFunctie" ItemsSource="{Binding Functii}" SelectedItem="{Binding Angajat.Functie}" />
+        </StackPanel>
+        <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,12">
+            <Label Content="Data angajării" Target="{Binding ElementName=dpAngajare}" />
+            <DatePicker x:Name="dpAngajare" SelectedDate="{Binding Angajat.DataAngajarii}" />
+        </StackPanel>
+        <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,0,12">
+            <Label Content="Email (opțional)" Target="{Binding ElementName=txtEmail}" />
+            <TextBox x:Name="txtEmail" Text="{Binding Angajat.Email, UpdateSourceTrigger=PropertyChanged}" MaxLength="100" />
+        </StackPanel>
+        <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,0,0,12">
+            <Label Content="Telefon (opțional)" Target="{Binding ElementName=txtTelefon}" />
+            <TextBox x:Name="txtTelefon" Text="{Binding Angajat.Telefon, UpdateSourceTrigger=PropertyChanged}" MaxLength="20" />
+        </StackPanel>
+    </Grid>
+</UserControl>

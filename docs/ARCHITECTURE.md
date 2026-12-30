@@ -113,7 +113,9 @@ Muzeu.WPF/
 | `TururileMeleView` | `TururileMeleViewModel` | `GetTururi` cu `idGhid` din sesiune, `GetParticipanti` |
 | `RezervariView` | `RezervariViewModel` | `GetVizite`, `GetDetalii`, `Confirma`, `MarcheazaEfectuata`, `Anuleaza` |
 | `VizitatoriView` + formular | `VizitatoriViewModel` | `CautaVizitatori`, `AdaugaVizitator`, `ModificaVizitator`, `StergeVizitator` |
-| `AngajatiView` + formulare | `AngajatiViewModel` | `GetAngajati`, `AdaugaAngajat`, `ModificaAngajat`, `DezactiveazaAngajat`, `GetUtilizatori`, `GetAngajatiFaraCont`, `CreeazaCont`, `ReseteazaParola` |
+| `PersonalView`, cu filele de mai jos | `PersonalViewModel` | - |
+| `AngajatiView` + formular | `AngajatiViewModel`, `AngajatEditViewModel` | `GetAngajati`, `GetAngajatById`, `AdaugaAngajat`, `ModificaAngajat`, `DezactiveazaAngajat`, `ReactiveazaAngajat`, `StergeAngajat` |
+| `ConturiView` + formulare | `ConturiViewModel`, `ContNouViewModel`, `ContRolViewModel`, `ContParolaViewModel` | `GetUtilizatori`, `GetAngajatiFaraCont`, `CreeazaCont`, `SchimbaRol`, `ReseteazaParola`, `DezactiveazaCont`, `ReactiveazaCont` |
 | `DescoperaView` | `DescoperaViewModel` | `GetActive`, `GetById`, `GetByExpozitie` (fără valoarea estimată) |
 | `CumparaBileteView` | `CumparaBileteViewModel` | `GetTipuriBilet`, `GetExpozitiiDeschise`, `GetTururiDisponibile`, `GetProgramPentruData`, `CalculeazaPret`, `Rezerva`, `Confirma` |
 | `RezervarileMeleView` | `RezervarileMeleViewModel` | `GetVizite` cu `idVizitator` din sesiune, `GetDetalii`, `Confirma`, `Anuleaza`, `AdaugaFeedback` |

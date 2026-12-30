@@ -96,7 +96,7 @@ namespace Muzeu.WPF.ViewModels
             }
 
             if (admin)
-                meniu.Add(InLucru("Angajați și conturi"));
+                meniu.Add(new ElementMeniu("Angajați și conturi", () => new PersonalViewModel()));
 
             return meniu;
         }

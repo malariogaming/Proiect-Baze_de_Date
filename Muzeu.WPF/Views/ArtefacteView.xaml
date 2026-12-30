@@ -19,7 +19,7 @@
         <!-- Filtrele se combină -->
         <Grid Grid.Row="1" Margin="0,0,0,12">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="3*" />
+                <ColumnDefinition Width="4*" />
                 <ColumnDefinition Width="12" />
                 <ColumnDefinition Width="2*" />
                 <ColumnDefinition Width="12" />
@@ -28,7 +28,7 @@
                 <ColumnDefinition Width="3*" />
             </Grid.ColumnDefinitions>
             <StackPanel>
-                <Label Content="Caută după denumire, cod, autor sau material" Target="{Binding ElementName=txtCautare}" />
+                <Label Content="Caută după denumire/cod/autor/material" Target="{Binding ElementName=txtCautare}" />
                 <TextBox x:Name="txtCautare" Text="{Binding Cautare, UpdateSourceTrigger=PropertyChanged, Delay=300}" />
             </StackPanel>
             <StackPanel Grid.Column="2">

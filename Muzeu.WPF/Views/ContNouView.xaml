@@ -1,0 +1,18 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.ContNouView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:Muzeu.WPF.Views">
+    <StackPanel>
+        <Label Content="Angajatul" Target="{Binding ElementName=cmbAngajat}" />
+        <ComboBox x:Name="cmbAngajat" ItemsSource="{Binding Angajati}" SelectedValue="{Binding IdAngajat}"
+                  DisplayMemberPath="Denumire" SelectedValuePath="Id" />
+
+        <Label Content="Rolul" Target="{Binding ElementName=cmbRol}" Margin="0,12,0,0" />
+        <ComboBox x:Name="cmbRol" ItemsSource="{Binding Roluri}" SelectedItem="{Binding Rol}" />
+
+        <Label Content="Nume de utilizator" Target="{Binding ElementName=txtUtilizator}" Margin="0,12,0,0" />
+        <TextBox x:Name="txtUtilizator" Text="{Binding NumeUtilizator, UpdateSourceTrigger=PropertyChanged}" MaxLength="50" />
+
+        <views:ParolaNouaView Margin="0,12,0,0" />
+    </StackPanel>
+</UserControl>

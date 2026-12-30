@@ -1,0 +1,50 @@
+﻿<UserControl x:Class="Muzeu.WPF.Views.ConturiView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="0,18,0,0">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12" LastChildFill="False">
+            <Label Content="Rolul" Target="{Binding ElementName=cmbRol}" Padding="0,0,10,0" VerticalAlignment="Center" />
+            <ComboBox x:Name="cmbRol" Width="170" ItemsSource="{Binding Roluri}" SelectedItem="{Binding Rol}" />
+            <Button DockPanel.Dock="Right" Content="Adaugă cont" Command="{Binding AdaugaCommand}" Style="{StaticResource ButonPrincipal}" />
+        </DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,12">
+            <Button Content="Schimbă rolul" Command="{Binding RolCommand}" Style="{StaticResource ButonSecundar}" />
+            <Button Content="Resetează parola" Command="{Binding ParolaCommand}" Style="{StaticResource ButonSecundar}" Margin="8,0,0,0" />
+            <Button Content="{Binding TextActivare}" Command="{Binding ActivareCommand}" Style="{StaticResource ButonSecundar}" Margin="8,0,0,0" />
+        </StackPanel>
+        <Grid>
+            <DataGrid ItemsSource="{Binding Lista}" SelectedItem="{Binding Selectat}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Nume de utilizator" Binding="{Binding NumeUtilizator}" Width="*" MinWidth="150" ElementStyle="{StaticResource CelulaText}" />
+                    <DataGridTemplateColumn Header="Persoana" Width="*" MinWidth="150">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <!-- un cont are ori angajat, ori vizitator, deci se vede un singur nume -->
+                                <TextBlock TextTrimming="CharacterEllipsis">
+                                    <TextBlock.Text>
+                                        <MultiBinding StringFormat="{}{0}{1}">
+                                            <Binding Path="NumeAngajat" />
+                                            <Binding Path="NumeVizitator" />
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Rol" Binding="{Binding Rol}" />
+                    <DataGridTextColumn Header="Ultima autentificare" Binding="{Binding UltimaAutentificare, StringFormat=dd.MM.yyyy HH:mm, TargetNullValue=niciodată}" />
+                    <DataGridTemplateColumn Header="Stare" SortMemberPath="Activ">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Style="{StaticResource TextActiv}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock Text="Niciun cont cu acest rol." Style="{StaticResource TextSecundar}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Visibility="{Binding ListaGoala, Converter={StaticResource VizibilDaca}}" />
+        </Grid>
+    </DockPanel>
+</UserControl>
